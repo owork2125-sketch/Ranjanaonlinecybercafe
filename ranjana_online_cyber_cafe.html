@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RANJANA ONLINE CYBER CAFE</title>
+<style>
+:root{
+  --blue:#123c8c;
+  --blue-dark:#0d2c68;
+  --sky:#eaf2ff;
+  --green:#12834b;
+  --green-dark:#0c6338;
+  --amber:#b45309;
+  --amber-bg:#fef3c7;
+  --red:#b91c1c;
+  --red-bg:#fee2e2;
+  --ink:#17233b;
+  --muted:#5b6b84;
+  --border:#dbe5f5;
+  --bg:#f3f6fc;
+  --card:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,"Noto Sans Devanagari",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+}
+header{
+  background:linear-gradient(125deg,#0f2b64,#1766bd 65%,#12834b);
+  color:#fff;
+  padding:28px 16px 24px;
+  text-align:center;
+}
+header h1{font-size:28px;margin:0 0 4px;letter-spacing:.6px}
+header p{margin:0;letter-spacing:2.5px;font-weight:600;opacity:.92;font-size:14px}
+header .tagline{
+  margin-top:12px;
+  display:inline-block;
+  background:#ffffff1f;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:14px;
+}
+nav{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+  padding:10px 12px;
+  background:#fff;
+  box-shadow:0 2px 10px #0f172a14;
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+nav a{
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+  padding:8px 12px;
+  border-radius:8px;
+  transition:background .15s,color .15s;
+}
+nav a:hover{background:var(--sky);color:var(--blue-dark)}
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--blue);color:#fff;border:0;
+  padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;
+  cursor:pointer;margin-left:6px;transition:background .15s,transform .15s;
+}
+.lang-toggle:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.lang-toggle .pill{
+  padding:2px 7px;border-radius:999px;font-size:11.5px;
+}
+.login-icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:#eef3fb;color:var(--blue);border:1.5px solid #c7d7f2;
+  padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;
+  cursor:pointer;margin-left:4px;transition:background .15s,border-color .15s,transform .15s;
+}
+.login-icon-btn:hover{background:var(--sky);border-color:var(--blue);transform:translateY(-1px)}
+.login-icon-btn.logged-in{background:#dcfce7;border-color:var(--green);color:var(--green-dark)}
+.modal-overlay{
+  position:fixed;inset:0;background:#0f172a88;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;z-index:120;backdrop-filter:blur(2px);
+}
+.modal-card{
+  background:#fff;border-radius:16px;padding:22px;width:100%;max-width:460px;
+  max-height:90vh;overflow-y:auto;box-shadow:0 18px 48px #0f172a44;border:1px solid #e2e8f0;
+  animation:fadeIn .18s ease;
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;
+}
+.modal-head h2{margin:0;font-size:19px}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:46px;margin:6px 0 12px}
+.pw-eye{
+  position:absolute;right:8px;top:50%;transform:translateY(-62%);
+  background:transparent;color:var(--muted);border:0;padding:4px 6px;font-size:16px;cursor:pointer;
+}
+.pw-eye:hover{color:var(--blue);background:transparent}
+.admin-notice-item{
+  padding:10px 12px;background:#f8fbff;border:1px solid var(--border);border-radius:10px;
+  margin:8px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+}
+.lang-toggle .pill.active{
+  background:#fde047;color:#0f2b64;
+}
+
+/* Live ticker bar */
+.ticker-wrap{
+  background:#0f2b64;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  border-bottom:3px solid #f59e0b;
+}
+.ticker-label{
+  background:#dc2626;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  padding:8px 12px;
+  white-space:nowrap;
+  letter-spacing:.4px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  z-index:2;
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:#fde047;
+  animation:pulse 1.4s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.4;transform:scale(.85)}
+}
+.ticker-track{
+  flex:1;
+  overflow:hidden;
+  white-space:nowrap;
+  padding:8px 0;
+}
+.ticker-content{
+  display:inline-block;
+  padding-left:100%;
+  animation:marquee 26s linear infinite;
+  font-size:13.5px;
+}
+.ticker-wrap:hover .ticker-content{animation-play-state:paused}
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+.ticker-item{margin-right:36px}
+.ticker-item a{color:#fde68a;text-decoration:underline;font-weight:600}
+
+main{max-width:980px;margin:22px auto;padding:0 14px 12px}
+.panel,.login{
+  background:var(--card);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 6px 22px #1c376514;
+  margin-bottom:20px;
+  border:1px solid #e6edf8;
+}
+h2{margin:0 0 10px;color:var(--blue);font-size:21px}
+h3{margin:0 0 8px;color:var(--blue-dark)}
+
+/* Home panel */
+.hero-actions{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--blue);color:#fff;text-decoration:none;
+  padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;border:0;cursor:pointer;
+}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-green{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--green);color:#fff;text-decoration:none;
+  padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;border:0;cursor:pointer;
+}
+.btn-green:hover{background:var(--green-dark)}
+
+/* Live Notice Board */
+.notice-header{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;
+}
+.live-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--red-bg);color:var(--red);
+  font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;
+}
+.live-badge::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--red);
+  animation:pulse 1.4s infinite;
+}
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;
+}
+.filter-chip{
+  background:#eef3fb;color:var(--blue-dark);border:1px solid #d7e2f5;
+  padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;
+  transition:all .15s;
+}
+.filter-chip:hover{background:var(--sky)}
+.filter-chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.notice-list{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;padding-right:2px}
+.notice-card{
+  background:#f8fbff;
+  border:1px solid var(--border);
+  border-left:4px solid var(--blue);
+  border-radius:10px;
+  padding:12px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.notice-card.cat-form{border-left-color:#123c8c}
+.notice-card.cat-admit{border-left-color:#b45309}
+.notice-card.cat-result{border-left-color:#12834b}
+.notice-card.cat-scholarship{border-left-color:#6d28d9}
+.notice-card.cat-pan{border-left-color:#0f766e}
+.notice-card.cat-general{border-left-color:#475569}
+.notice-body{flex:1;min-width:200px}
+.notice-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cat-tag{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--sky);color:var(--blue);
+}
+.cat-tag.admit{background:var(--amber-bg);color:var(--amber)}
+.cat-tag.result{background:#dcfce7;color:var(--green-dark)}
+.cat-tag.scholarship{background:#ede9fe;color:#5b21b6}
+.cat-tag.pan{background:#ccfbf1;color:#0f766e}
+.cat-tag.general{background:#e2e8f0;color:#334155}
+.new-tag{
+  font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#dc2626;color:#fff;letter-spacing:.4px;
+}
+.notice-date{font-size:12px;color:var(--muted)}
+.notice-text{font-size:14.5px;font-weight:600;color:var(--ink);margin:2px 0 0}
+.notice-link{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--green);color:#fff;text-decoration:none;
+  padding:7px 12px;border-radius:8px;font-size:12.5px;font-weight:700;white-space:nowrap;
+  align-self:center;
+}
+.notice-link:hover{background:var(--green-dark)}
+
+/* Services grid */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+}
+.service{
+  background:#fff;
+  border-radius:14px;
+  padding:16px 12px;
+  box-shadow:0 4px 14px #1c376512;
+  text-align:center;
+  margin:0;
+  font-weight:700;
+  color:var(--blue);
+  border:2px solid #e1e9f7;
+  cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+  font-family:inherit;
+  font-size:14.5px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.service:hover{background:var(--sky);border-color:#9bbcf0;transform:translateY(-2px)}
+.service.active{
+  background:linear-gradient(135deg,#eaf2ff,#dbeafe);
+  border-color:var(--blue);
+  box-shadow:0 6px 18px #123c8c24;
+}
+.service .svc-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--sky);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.service.active .svc-icon{background:var(--blue);color:#fff}
+.service small{font-weight:500;color:var(--muted);font-size:12px;line-height:1.3}
+
+/* Dynamic Service Details Panel */
+.service-detail{display:none}
+.service-detail.show{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.section-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;
+}
+.close-btn{
+  background:#e2e8f0;color:#1e293b;border:0;padding:7px 12px;border-radius:8px;
+  font-size:13px;font-weight:700;cursor:pointer;
+}
+.close-btn:hover{background:#cbd5e1}
+.portal-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.portal-card{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  background:#fbfdff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+}
+.portal-card h3{font-size:15.5px;margin:0 0 4px;color:var(--blue)}
+.portal-card p{font-size:13px;color:var(--muted);margin:0}
+.portal-card a{
+  display:inline-block;
+  align-self:flex-start;
+  background:var(--green);
+  color:#fff;
+  text-decoration:none;
+  padding:8px 13px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:13px;
+}
+.portal-card a:hover{background:var(--green-dark)}
+
+/* Universities section */
+.college-list{display:none}
+.college-list.show{display:block;animation:fadeIn .2s ease}
+.search-box{
+  width:100%;max-width:420px;padding:10px 14px;border:1px solid #cbd5e1;
+  border-radius:9px;font-size:14.5px;margin:8px 0 14px;
+}
+.university-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:12px;
+}
+.university{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  background:#fbfdff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.university h3{font-size:15.5px;margin:0 0 6px;color:var(--blue)}
+.university p{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.university a{
+  display:inline-block;
+  align-self:flex-start;
+  background:var(--green);
+  color:#fff;
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:13px;
+}
+.university a:hover{background:var(--green-dark)}
+.directory-link{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700}
+
+/* Sub-tabs inside University/College panel */
+.subtabs{
+  display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;border-bottom:2px solid #e6edf8;padding-bottom:10px;
+}
+.subtab-btn{
+  background:#eef3fb;color:var(--blue-dark);border:1px solid #d7e2f5;
+  padding:8px 14px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.subtab-btn:hover{background:var(--sky)}
+.subtab-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.city-controls{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px;
+}
+.city-controls select{
+  width:auto;min-width:200px;margin:0;padding:10px 12px;font-size:14.5px;
+}
+.city-controls .search-box{
+  flex:1;min-width:210px;max-width:none;margin:0;
+}
+.college-count{
+  font-size:13px;font-weight:700;color:var(--blue-dark);margin:0 0 10px;
+}
+.city-college-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+  gap:10px;
+  max-height:460px;
+  overflow-y:auto;
+  padding-right:2px;
+}
+.college-card{
+  border:1px solid var(--border);
+  border-left:4px solid var(--green);
+  border-radius:10px;
+  padding:12px 13px;
+  background:#fbfdff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.college-card h4{margin:0;font-size:14.5px;color:var(--ink)}
+.college-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.city-badge{
+  background:var(--sky);color:var(--blue);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+}
+.uni-label{font-size:12px;color:var(--muted)}
+.college-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.college-card a{
+  display:inline-block;align-self:flex-start;
+  background:var(--blue);color:#fff;text-decoration:none;
+  padding:6px 10px;border-radius:7px;font-size:12px;font-weight:700;
+}
+.college-card a:hover{background:var(--blue-dark)}
+.college-card a.college-site-btn{background:var(--green)}
+.college-card a.college-site-btn:hover{background:var(--green-dark)}
+
+/* Contact */
+.contact-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.contact a{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:11px 16px;border-radius:9px;text-decoration:none;
+  color:#fff;background:var(--green);font-weight:700;font-size:14px;
+}
+.contact a.call{background:var(--blue)}
+.contact a.call:hover{background:var(--blue-dark)}
+.contact a:hover{opacity:.92}
+
+/* Form / Admin */
+label{display:block;font-weight:700;font-size:13.5px;color:var(--ink);margin-top:8px}
+input,select,textarea{
+  width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;
+  margin:6px 0 12px;font-size:15px;font-family:inherit;background:#fff;
+}
+textarea{min-height:74px;resize:vertical}
+button{
+  border:0;background:var(--blue);color:#fff;padding:11px 16px;border-radius:8px;
+  font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;
+}
+button:hover{background:var(--blue-dark)}
+button.secondary{background:#64748b}
+button.secondary:hover{background:#475569}
+button.danger{background:#dc2626}
+button.danger:hover{background:#b91c1c}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hidden{display:none!important}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.item{
+  padding:12px;background:#f5f8ff;border:1px solid var(--border);border-radius:10px;
+  margin:8px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;
+}
+.item-info{flex:1;min-width:190px}
+.item-actions{display:flex;gap:6px;align-items:center}
+
+/* Confirm box inside dashboard */
+.confirm-box{
+  background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 14px;
+  margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+
+/* Toast notification */
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#0f172a;
+  color:#fff;
+  padding:10px 18px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 8px 24px #00000033;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s,transform .2s;
+  z-index:100;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.shayari-box{
+  max-width:980px;
+  margin:6px auto 0;
+  padding:0 14px;
+}
+.shayari-card{
+  background:linear-gradient(135deg,#09090b,#18181b 70%,#2a0a0a);
+  color:#fff;
+  border-radius:16px;
+  padding:22px 20px;
+  text-align:center;
+  border-left:4px solid #dc2626;
+  border-right:4px solid #dc2626;
+  box-shadow:0 10px 26px #00000038;
+}
+.shayari-badge{
+  display:inline-block;
+  background:#dc2626;
+  color:#fff;
+  font-size:11.5px;
+  font-weight:800;
+  padding:3px 11px;
+  border-radius:999px;
+  letter-spacing:.5px;
+  margin-bottom:10px;
+}
+.shayari-text{
+  margin:0;
+  font-size:16.5px;
+  font-weight:700;
+  line-height:1.7;
+  color:#f87171;
+}
+footer{text-align:center;padding:20px 16px 24px;color:var(--muted);font-size:13.5px}
+
+@media (max-width:600px){
+  header h1{font-size:23px}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav a{font-size:13px;padding:6px 9px}
+  .notice-card{flex-direction:column}
+  .notice-link{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>RANJANA ONLINE</h1>
+  <p>CYBER CAFE</p>
+  <div class="tagline" data-i18n="tagline">आपकी सभी डिजिटल सेवाएँ एक ही जगह</div>
+</header>
+
+<div class="ticker-wrap" aria-label="ताज़ा सूचना पट्टी">
+  <div class="ticker-label"><span class="pulse-dot"></span> <span data-i18n="tickerLabel">LIVE नोटिस</span></div>
+  <div class="ticker-track">
+    <div id="tickerContent" class="ticker-content"></div>
+  </div>
+</div>
+
+<nav>
+  <a href="#home" data-i18n="navHome">होम</a>
+  <a href="#noticeBoard" data-i18n="navNotice">नोटिस बोर्ड</a>
+  <a href="#services" data-i18n="navServices">सेवाएँ</a>
+  <a href="#nawadaPortal" data-i18n="navNawada" onclick="openNawadaFromNav(event)">नवादा कॉलेज पोर्टल</a>
+  <a href="#contact" data-i18n="navContact">संपर्क</a>
+  <button type="button" id="langToggle" class="lang-toggle" onclick="toggleLanguage()" aria-label="Change language">
+    <span id="pillHi" class="pill">हिंदी</span>
+    <span id="pillEn" class="pill active">EN</span>
+  </button>
+  <button type="button" id="loginIconBtn" class="login-icon-btn" onclick="openLoginModal()" aria-label="Login" title="Admin Login">
+    <span id="loginBtnIcon" aria-hidden="true">🔐</span>
+    <span id="loginBtnLabel" data-i18n="loginBtn">लॉगिन</span>
+  </button>
+</nav>
+
+<main>
+  <section id="home" class="panel">
+    <h2 data-i18n="heroTitle">RANJANA ONLINE CYBER CAFE में आपका स्वागत है</h2>
+    <p data-i18n="heroDesc">ऑनलाइन फॉर्म, एडमिट कार्ड, रिजल्ट, स्कॉलरशिप, पैन कार्ड और सभी सरकारी व डिजिटल सेवाओं के लिए सीधे नीचे दिए गए विकल्पों का उपयोग करें या हमसे संपर्क करें।</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#services" data-i18n="btnViewServices">सभी सेवाएँ देखें</a>
+      <a class="btn-green" href="https://wa.me/918226945760" target="_blank" rel="noopener" data-i18n="btnAskWa">WhatsApp पर पूछें</a>
+</div>
+  </section>
+
+  <!-- Live Notice Board on Homepage -->
+  <section id="noticeBoard" class="panel">
+    <div class="notice-header">
+      <h2 style="margin:0" data-i18n="noticeTitle">ताज़ा सूचना पट्ट (Live Notice Board)</h2>
+      <span class="live-badge" data-i18n="liveBadge">LIVE अपडेट्स</span>
+    </div>
+    <p class="hint" style="margin:0 0 12px" data-i18n="noticeHint">नई सूचनाएँ और अपडेट यहाँ दिखते हैं। श्रेणी चुनकर फ़िल्टर करें:</p>
+    <div id="noticeFilters" class="filter-bar">
+      <button type="button" class="filter-chip active" data-cat="all">सभी</button>
+      <button type="button" class="filter-chip" data-cat="form">नया फॉर्म</button>
+      <button type="button" class="filter-chip" data-cat="admit">एडमिट कार्ड</button>
+      <button type="button" class="filter-chip" data-cat="result">रिजल्ट</button>
+      <button type="button" class="filter-chip" data-cat="scholarship">स्कॉलरशिप</button>
+      <button type="button" class="filter-chip" data-cat="pan">PAN / दस्तावेज़</button>
+      <button type="button" class="filter-chip" data-cat="general">अन्य सूचना</button>
+    </div>
+    <div id="publicNoticeList" class="notice-list"></div>
+  </section>
+
+  <!-- Services Grid -->
+  <section id="services" class="panel">
+    <h2 data-i18n="servicesTitle">हमारी सेवाएँ</h2>
+    <p class="hint" style="margin:0 0 14px" data-i18n="servicesHint">किसी भी सेवा कार्ड पर क्लिक करें और सीधे सत्यापित आधिकारिक पोर्टल खोलें:</p>
+    <div class="services">
+      <button class="service" type="button" data-service="form">
+        <span class="svc-icon" aria-hidden="true">📝</span>
+        <span>Online Form Apply</span>
+        <small>BPSC, BSSC, CSBC, SSC</small>
+      </button>
+      <button class="service" type="button" data-service="admit">
+        <span class="svc-icon" aria-hidden="true">🎫</span>
+        <span>Admit Card</span>
+        <small data-i18n="svcAdmitSub">परीक्षा प्रवेश पत्र लिंक</small>
+      </button>
+      <button class="service" type="button" data-service="result">
+        <span class="svc-icon" aria-hidden="true">📊</span>
+        <span>Result Check</span>
+        <small data-i18n="svcResultSub">रिजल्ट व स्कोरकार्ड पोर्टल</small>
+      </button>
+      <button class="service" type="button" data-service="nawada">
+        <span class="svc-icon" aria-hidden="true">🏫</span>
+        <span>Nawada College Portal</span>
+        <small data-i18n="svcNawadaSub">मगध यूनिवर्सिटी नवादा — 26 डिग्री कॉलेज</small>
+      </button>
+      <button class="service" type="button" data-service="scholarship">
+        <span class="svc-icon" aria-hidden="true">💰</span>
+        <span>Scholarship Form</span>
+        <small>PMS, Medhasoft, NSP</small>
+      </button>
+      <button class="service" type="button" data-service="pan">
+        <span class="svc-icon" aria-hidden="true">🪪</span>
+        <span>PAN Services</span>
+        <small>Protean, UTIITSL, e-PAN</small>
+      </button>
+      <button class="service" type="button" data-service="other">
+        <span class="svc-icon" aria-hidden="true">🏛️</span>
+        <span>Other Digital Services</span>
+        <small data-i18n="svcOtherSub">RTPS, बिहारभूमि, आधार, वोटर</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- Dynamic Service Detail Panel (for Form, Admit, Result, Scholarship, PAN, Other) -->
+  <section id="serviceDetail" class="panel service-detail" aria-live="polite">
+    <div class="section-top">
+      <div>
+        <h2 id="serviceDetailTitle">सेवा विवरण</h2>
+        <p id="serviceDetailDesc" class="hint" style="margin:0"></p>
+      </div>
+      <button type="button" class="close-btn" data-i18n="btnClose" onclick="closeServicePanels()">बंद करें ✕</button>
+    </div>
+    <div id="serviceDetailGrid" class="portal-grid"></div>
+    <p id="serviceDetailNote" class="hint"></p>
+  </section>
+
+  <!-- Dedicated Nawada District College Portal -->
+  <section id="nawadaPortal" class="panel college-list">
+    <div class="section-top">
+      <div>
+        <h2 data-i18n="nwTitle">नवादा ज़िला कॉलेज पोर्टल (Nawada District College Portal)</h2>
+        <p style="margin:0" data-i18n="nwSubtitle">मगध विश्वविद्यालय, बोधगया से जुड़े नवादा ज़िले के सिर्फ़ ग्रेजुएशन (Degree: B.A./B.Sc./B.Com./BCA/BBA) कॉलेज — 10 अंगीभूत/राजकीय और 16 Affiliated College।</p>
+      </div>
+      <button type="button" class="close-btn" data-i18n="btnClose" onclick="closeServicePanels()">बंद करें ✕</button>
+    </div>
+
+    <div id="nwStreamChips" class="filter-bar" style="margin-top:10px">
+      <button type="button" class="filter-chip active" data-stream="all">All Degree Colleges</button>
+      <button type="button" class="filter-chip" data-stream="constituent">Constituent / Govt (10)</button>
+      <button type="button" class="filter-chip" data-stream="affiliated">Affiliated / Aided / निजी (16)</button>
+    </div>
+
+    <div class="city-controls">
+      <select id="nwTownSelect" aria-label="प्रखंड या शहर चुनें" onchange="renderNawadaPortal()">
+        <option value="all">सभी प्रखंड / शहर (All)</option>
+      </select>
+      <input type="text" id="nwSearchBox" class="search-box" data-i18n-placeholder="nwSearchPh" placeholder="नवादा का कॉलेज, प्रखंड या विश्वविद्यालय खोजें..." oninput="renderNawadaPortal()">
+    </div>
+    <p id="nwCount" class="college-count"></p>
+    <div id="nwGrid" class="city-college-grid"></div>
+    <p class="hint" data-i18n="nwNote">नोट: नवादा ज़िले के कॉलेजों के एडमिशन, परीक्षा फॉर्म और रिजल्ट के लिए सीधे College Site या संबंधित विश्वविद्यालय पोर्टल खोलें।</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="panel contact">
+    <h2 data-i18n="contactTitle">संपर्क करें (Contact Us)</h2>
+    <p data-i18n="contactDesc">मोबाइल / WhatsApp पर संपर्क करें:</p>
+    <div class="contact-grid">
+      <a class="call" href="tel:+918226945760">📞 Call 8226945760</a>
+      <a href="https://wa.me/918226945760" target="_blank" rel="noopener">💬 WhatsApp 8226945760</a>
+    </div>
+  </section>
+
+</main>
+
+<section class="shayari-box" aria-label="शायरी">
+  <div class="shayari-card">
+    <span class="shayari-badge" data-i18n="shayariBadge">🔥 धुरंधर शायरी</span>
+    <p class="shayari-text" id="shayariText">“Taking revenge isn't easy;<br>pain needs the fuel of courage, and not everyone has that fuel.”</p>
+  </div>
+</section>
+
+<footer>© 2026 RANJANA ONLINE CYBER CAFE</footer>
+
+<div id="loginModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <div class="modal-card">
+    <div id="modalLoginBox">
+      <div class="modal-head">
+        <h2 id="loginModalTitle" data-i18n="loginTitle">लॉगिन करें</h2>
+        <button type="button" class="close-btn" onclick="closeLoginModal()" aria-label="Close">✕</button>
+      </div>
+      <label for="loginUsername" data-i18n="labelId">Admin ID</label>
+      <input id="loginUsername" autocomplete="username" data-i18n-placeholder="phId" placeholder="अपना Admin ID डालें">
+      <label for="loginPassword" data-i18n="labelPw">Password</label>
+      <div class="pw-wrap">
+        <input id="loginPassword" type="password" autocomplete="current-password" data-i18n-placeholder="phPw" placeholder="Password डालें">
+        <button type="button" class="pw-eye" onclick="togglePasswordVisibility()" aria-label="Show or hide password" title="Show/Hide Password">👁️</button>
+      </div>
+      <button type="button" style="width:100%" onclick="doLogin()" data-i18n="btnLoginSubmit">Login</button>
+      <p id="loginError" style="color:#c62828;font-weight:600;margin:8px 0 0;font-size:13.5px"></p>
+      <p class="hint" data-i18n="loginDemoHint">यह डेमो लॉगिन इसी ब्राउज़र के लिए है। लॉगिन करने के बाद आप Live Notice Board में नई सूचना जोड़ या हटा सकते हैं।</p>
+    </div>
+
+    <div id="modalDashboard" class="hidden">
+      <div class="modal-head">
+        <h2 data-i18n="dashTitle">Admin डैशबोर्ड</h2>
+        <button type="button" class="close-btn" onclick="closeLoginModal()" aria-label="Close">✕</button>
+      </div>
+      <p class="hint" style="margin:0 0 10px" data-i18n="dashDesc">यहाँ से जोड़े गए नोटिस तुरंत होमपेज के Live Notice Board और ऊपर की LIVE पट्टी में दिखेंगे।</p>
+
+      <label for="mNoticeInput" data-i18n="labelNotice">नई सूचना / Notice *</label>
+      <textarea id="mNoticeInput" data-i18n-placeholder="phNotice" placeholder="जैसे: BPSC का नया फॉर्म शुरू — ऑनलाइन आवेदन के लिए संपर्क करें।"></textarea>
+
+      <label for="mNoticeCategory" data-i18n="labelCat">श्रेणी (Category)</label>
+      <select id="mNoticeCategory">
+        <option value="form">नया फॉर्म</option>
+        <option value="admit">एडमिट कार्ड</option>
+        <option value="result">रिजल्ट</option>
+        <option value="scholarship">स्कॉलरशिप</option>
+        <option value="pan">PAN / दस्तावेज़</option>
+        <option value="general">अन्य सूचना</option>
+      </select>
+
+      <label for="mNoticeUrl" data-i18n="labelUrl">आधिकारिक लिंक (वैकल्पिक)</label>
+      <input id="mNoticeUrl" type="url" placeholder="https://...">
+
+      <div class="btn-row">
+        <button type="button" onclick="addModalNotice()" data-i18n="btnAddNotice">Notice जोड़ें</button>
+        <button type="button" class="secondary" onclick="doLogout()" data-i18n="btnLogout">Logout</button>
+      </div>
+
+      <div id="modalNoticeList" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const LANG_KEY = 'ranjanaSiteLang';
+let currentLang = 'en';
+
+const I18N = {
+  hi: {
+    tagline: 'आपकी सभी डिजिटल सेवाएँ एक ही जगह',
+    tickerLabel: 'LIVE नोटिस',
+    navHome: 'होम',
+    navNotice: 'नोटिस बोर्ड',
+    navServices: 'सेवाएँ',
+    navUni: 'कॉलेज सूची',
+    navNawada: 'नवादा कॉलेज पोर्टल',
+    navContact: 'संपर्क',
+    heroTitle: 'RANJANA ONLINE CYBER CAFE में आपका स्वागत है',
+    heroDesc: 'ऑनलाइन फॉर्म, एडमिट कार्ड, रिजल्ट, स्कॉलरशिप, पैन कार्ड और सभी सरकारी व डिजिटल सेवाओं के लिए सीधे नीचे दिए गए विकल्पों का उपयोग करें या हमसे संपर्क करें।',
+    btnViewServices: 'सभी सेवाएँ देखें',
+    btnAskWa: 'WhatsApp पर पूछें',
+    noticeTitle: 'ताज़ा सूचना पट्ट (Live Notice Board)',
+    liveBadge: 'LIVE अपडेट्स',
+    noticeHint: 'नई सूचनाएँ और अपडेट यहाँ दिखते हैं। श्रेणी चुनकर फ़िल्टर करें:',
+    servicesTitle: 'हमारी सेवाएँ',
+    servicesHint: 'किसी भी सेवा कार्ड पर क्लिक करें और सीधे सत्यापित आधिकारिक पोर्टल खोलें:',
+    svcAdmitSub: 'परीक्षा प्रवेश पत्र लिंक',
+    svcResultSub: 'रिजल्ट व स्कोरकार्ड पोर्टल',
+    svcCollegeSub: 'शहर के अनुसार कॉलेज सूची',
+    svcNawadaSub: 'मगध यूनिवर्सिटी नवादा — 26 डिग्री कॉलेज',
+    svcOtherSub: 'RTPS, बिहारभूमि, आधार, वोटर',
+    btnClose: 'बंद करें ✕',
+    uniTitle: 'शहर के अनुसार कॉलेज (City-wise Colleges)',
+    uniSubtitle: 'अपने शहर या विश्वविद्यालय के अनुसार प्रमुख सरकारी/अंगीभूत कॉलेज खोजें और आधिकारिक पोर्टल खोलें।',
+    tabCity: 'शहर के अनुसार कॉलेज (City-wise)',
+    tabUni: 'विश्वविद्यालय पोर्टल (15)',
+    collegeSearchPh: 'कॉलेज का नाम, शहर या विश्वविद्यालय खोजें...',
+    cityNote: 'नोट: यहाँ बिहार के विभिन्न शहरों के प्रमुख अंगीभूत (Constituent) सरकारी कॉलेजों की सूची दी गई है। Admission, Examination और Result के लिए संबंधित विश्वविद्यालय के आधिकारिक पोर्टल पर जाएँ।',
+    uniSearchPh: 'विश्वविद्यालय या शहर खोजें (जैसे: Patna, LNMU, Magadh)...',
+    bshecLink: 'बिहार राज्य उच्च शिक्षा परिषद की आधिकारिक University List ↗',
+    uniNote: 'नोट: विश्वविद्यालयों के Admit Card, Result और Student Login के सीधे पते समय-समय पर बदलते हैं। इसलिए यहाँ सत्यापित आधिकारिक मुख्य पोर्टल दिए गए हैं; लॉगिन या आवेदन से पहले वेबसाइट का URL और सूचना जाँच लें।',
+    contactTitle: 'संपर्क करें (Contact Us)',
+    contactDesc: 'मोबाइल / WhatsApp पर संपर्क करें:',
+    loginBtn: 'लॉगिन',
+    loggedInBtn: 'एडमिन',
+    loginTitle: 'लॉगिन करें',
+    labelId: 'Admin ID',
+    labelPw: 'Password',
+    phId: 'अपना Admin ID डालें',
+    phPw: 'Password डालें',
+    btnLoginSubmit: 'Login करें',
+    loginErr: 'गलत Admin ID या Password',
+    loginDemoHint: 'यह डेमो लॉगिन इसी ब्राउज़र के लिए है। लॉगिन के बाद आप Live Notice Board में नई सूचना जोड़ या हटा सकते हैं।',
+    dashTitle: 'Admin डैशबोर्ड',
+    dashDesc: 'यहाँ से जोड़े गए नोटिस तुरंत होमपेज के Live Notice Board और ऊपर की LIVE पट्टी में दिखेंगे।',
+    labelNotice: 'नई सूचना / Notice *',
+    phNotice: 'जैसे: BPSC का नया फॉर्म शुरू — ऑनलाइन आवेदन के लिए संपर्क करें।',
+    labelCat: 'श्रेणी (Category)',
+    labelUrl: 'आधिकारिक लिंक (वैकल्पिक)',
+    btnAddNotice: 'Notice जोड़ें',
+    btnLogout: 'Logout',
+    msgLoggedIn: 'सफलतापूर्वक लॉगिन हो गया',
+    msgLoggedOut: 'लॉगआउट हो गया',
+    msgEnterNotice: 'कृपया पहले सूचना लिखें',
+    msgBadUrl: 'कृपया https:// या http:// से शुरू होने वाला लिंक डालें',
+    msgAdded: 'नया नोटिस लाइव हो गया!',
+    msgDeleted: 'नोटिस हटाया गया',
+    activeNoticesTitle: (n) => `मौजूदा लाइव नोटिस (${n})`,
+    shayariBadge: '🔥 धुरंधर शायरी',
+    shayariLine1: '“बदला लेना आसान नहीं होता;',
+    shayariLine2: 'दर्द को हिम्मत के ईंधन की ज़रूरत होती है, और वह ईंधन हर किसी के पास नहीं होता।”',
+    nwTitle: 'नवादा ज़िला कॉलेज पोर्टल (Nawada District College Portal)',
+    nwSubtitle: 'मगध विश्वविद्यालय, बोधगया से जुड़े नवादा ज़िले के सिर्फ़ ग्रेजुएशन (Degree: B.A./B.Sc./B.Com./BCA/BBA) कॉलेज — 10 अंगीभूत/राजकीय और 16 Affiliated College।',
+    nwSearchPh: 'नवादा का कॉलेज, प्रखंड या विश्वविद्यालय खोजें...',
+    nwNote: 'नोट: नवादा ज़िले के कॉलेजों के एडमिशन, परीक्षा फॉर्म और रिजल्ट के लिए सीधे College Site या संबंधित विश्वविद्यालय पोर्टल खोलें।',
+    nwAllTowns: 'सभी प्रखंड / शहर (All)',
+    nwAllStreams: 'सभी ग्रेजुएशन कॉलेज',
+    nwCountText: (n) => `नवादा ज़िले में ${n} कॉलेज मिले`,
+    allFilter: 'सभी',
+    allCities: 'सभी शहर',
+    allCitiesOpt: 'सभी शहर (All Cities)',
+    openPortal: 'पोर्टल खोलें ↗',
+    openLink: 'लिंक खोलें ↗',
+    noNotices: 'इस श्रेणी में अभी कोई नोटिस नहीं है।',
+    noColleges: 'कोई कॉलेज नहीं मिला। कृपया दूसरा शहर या नाम खोजें।',
+    countText: (cityLabel, n) => `${cityLabel} में ${n} कॉलेज मिले`,
+    uniPortalBtn: 'Official Portal खोलें ↗',
+    uniBtnShort: 'University Portal ↗',
+    collegeSiteBtn: 'College Site ↗',
+    emptyTicker: 'RANJANA ONLINE CYBER CAFE — ऑनलाइन फॉर्म, एडमिट कार्ड, रिजल्ट और डिजिटल सेवाओं के लिए संपर्क करें।'
+  },
+  en: {
+    tagline: 'All Your Digital Services in One Place',
+    tickerLabel: 'LIVE Notice',
+    navHome: 'Home',
+    navNotice: 'Notice Board',
+    navServices: 'Services',
+    navUni: 'Colleges',
+    navNawada: 'Nawada Colleges',
+    navContact: 'Contact',
+    heroTitle: 'Welcome to RANJANA ONLINE CYBER CAFE',
+    heroDesc: 'Use the options below for online forms, admit cards, results, scholarships, PAN card services, and other government & digital services, or contact us directly.',
+    btnViewServices: 'View All Services',
+    btnAskWa: 'Ask on WhatsApp',
+    noticeTitle: 'Live Notice Board',
+    liveBadge: 'LIVE Updates',
+    noticeHint: 'Latest notices and updates appear here. Select a category to filter:',
+    servicesTitle: 'Our Services',
+    servicesHint: 'Click any service card to open verified official portals directly:',
+    svcAdmitSub: 'Exam admit card links',
+    svcResultSub: 'Results & scorecard portals',
+    svcCollegeSub: 'City-wise colleges directory',
+    svcNawadaSub: 'All 35 colleges in Nawada district',
+    svcOtherSub: 'RTPS, BiharBhumi, Aadhaar, Voter',
+    btnClose: 'Close ✕',
+    uniTitle: 'City-wise Colleges Directory',
+    uniSubtitle: 'Find major government/constituent colleges by city or university and open their official portals.',
+    tabCity: 'City-wise Colleges',
+    tabUni: 'University Portals (15)',
+    collegeSearchPh: 'Search college name, city, or university...',
+    cityNote: 'Note: This list covers major constituent government colleges across Bihar cities. Visit the respective university official portal for admission, exam, and result updates.',
+    uniSearchPh: 'Search university or city (e.g., Patna, LNMU, Magadh)...',
+    bshecLink: 'Official BSHEC Bihar University List ↗',
+    uniNote: 'Note: Direct Admit Card, Result, and Student Login URLs change periodically. Only verified official main portals are listed here; please verify the URL before applying or logging in.',
+    contactTitle: 'Contact Us',
+    contactDesc: 'Reach us via Mobile / WhatsApp:',
+    loginBtn: 'Login',
+    loggedInBtn: 'Admin',
+    loginTitle: 'Admin Login',
+    labelId: 'Admin ID',
+    labelPw: 'Password',
+    phId: 'Enter Admin ID',
+    phPw: 'Enter Password',
+    btnLoginSubmit: 'Login',
+    loginErr: 'Invalid Admin ID or Password',
+    loginDemoHint: 'This demo login works in this browser. Once logged in, you can add or delete notices on the Live Notice Board.',
+    dashTitle: 'Admin Dashboard',
+    dashDesc: 'Notices added here appear immediately on the Live Notice Board and top LIVE ticker.',
+    labelNotice: 'New Notice *',
+    phNotice: 'e.g., New BPSC application form started — contact us to apply online.',
+    labelCat: 'Category',
+    labelUrl: 'Official Link (optional)',
+    btnAddNotice: 'Add Notice',
+    btnLogout: 'Logout',
+    msgLoggedIn: 'Logged in successfully',
+    msgLoggedOut: 'Logged out',
+    msgEnterNotice: 'Please enter a notice first',
+    msgBadUrl: 'Please enter a valid URL starting with https:// or http://',
+    msgAdded: 'New notice is now live!',
+    msgDeleted: 'Notice deleted',
+    activeNoticesTitle: (n) => `Active Live Notices (${n})`,
+    shayariBadge: '🔥 Dhurandhar Shayari',
+    shayariLine1: "“Taking revenge isn't easy;",
+    shayariLine2: 'pain needs the fuel of courage, and not everyone has that fuel.”',
+    nwTitle: 'Nawada District College Portal',
+    nwSubtitle: 'Major government, constituent, and private colleges in Nawada district (Degree, Engineering, Polytechnic, Law, Pharmacy, B.Ed, Nursing).',
+    nwSearchPh: 'Search Nawada college, town/block, or university...',
+    nwNote: 'Note: Open the direct College Site or respective University Portal for admission, exam form, and result updates.',
+    nwAllTowns: 'All Towns / Blocks',
+    nwAllStreams: 'All Degree Colleges',
+    nwCountText: (n) => `Showing ${n} college(s) in Nawada district`,
+    allFilter: 'All',
+    allCities: 'All Cities',
+    allCitiesOpt: 'All Cities',
+    openPortal: 'Open Portal ↗',
+    openLink: 'Open Link ↗',
+    noNotices: 'No notices in this category right now.',
+    noColleges: 'No colleges found. Try another city or name.',
+    countText: (cityLabel, n) => `Showing ${n} college(s) in ${cityLabel}`,
+    uniPortalBtn: 'Open Official Portal ↗',
+    uniBtnShort: 'University Portal ↗',
+    collegeSiteBtn: 'College Site ↗',
+    emptyTicker: 'RANJANA ONLINE CYBER CAFE — Contact us for online forms, admit cards, results, and digital services.'
+  }
+};
+
+const CAT_LABELS_EN = {
+  form: 'New Form',
+  admit: 'Admit Card',
+  result: 'Result',
+  scholarship: 'Scholarship',
+  pan: 'PAN / Docs',
+  general: 'Notice'
+};
+
+const DEFAULT_NOTICES_EN = {
+  'n-default-1': { text: 'Visit the official BPSC portal or contact our cafe for new recruitment advertisements, exam schedules, and OTR applications.', date: 'Important Notice' },
+  'n-default-2': { text: 'Aadhaar bank seeding (DBT) and updated income/caste certificates are mandatory for Bihar Post Matric Scholarship (PMS).', date: 'Scholarship Update' },
+  'n-default-3': { text: 'Contact us for caste, income, and residence certificates (RTPS Bihar) and BiharBhumi online land record services.', date: 'Document Service' }
+};
+
+const SERVICE_DATA_EN = {
+  form: {
+    title: 'Online Form Apply – Official Portals',
+    desc: 'Open official websites directly for government job and board exam online applications.',
+    note: 'Check the official notification, last date, and required documents carefully before applying.',
+    items: [
+      { name: 'BPSC Online Application Portal', desc: 'One Time Registration (OTR) and BPSC exam form applications.', url: 'https://onlinebpsc.bihar.gov.in/', btn: 'Open Application Portal ↗' },
+      { name: 'BPSC Official Website', desc: 'New advertisements, important notices, and exam schedules.', url: 'https://bpsc.bihar.gov.in/', btn: 'Open BPSC Portal ↗' },
+      { name: 'BSSC (Bihar Staff Selection Commission)', desc: 'Bihar Staff Selection Commission advertisements and notice board.', url: 'https://bssc.bihar.gov.in/', btn: 'Open BSSC Portal ↗' },
+      { name: 'CSBC (Bihar Police Constable)', desc: 'Online applications for Bihar Police constable and related recruitments.', url: 'https://csbc.bihar.gov.in/', btn: 'Open CSBC Portal ↗' },
+      { name: 'SSC (Staff Selection Commission)', desc: 'SSC CGL, CHSL, MTS, GD and other central recruitment forms.', url: 'https://ssc.gov.in/', btn: 'Open SSC Portal ↗' },
+      { name: 'Bihar Board (BSEB Intermediate)', desc: 'Intermediate registration and examination form portal.', url: 'https://intermediate.biharboardonline.com/', btn: 'Open BSEB Portal ↗' }
+    ]
+  },
+  admit: {
+    title: 'Admit Card – Exam Hall Tickets',
+    desc: 'Download admit cards directly from the official exam board or commission website.',
+    note: 'For university exam admit cards, select your university from the "University Portal" list.',
+    items: [
+      { name: 'BPSC Admit Card & Notices', desc: 'Admit cards for BPSC prelims, mains, and interview exams.', url: 'https://bpsc.bihar.gov.in/', btn: 'Open BPSC ↗' },
+      { name: 'CSBC (Bihar Police) e-Admit Card', desc: 'Written exam and PST/PET e-admit cards and notices.', url: 'https://csbc.bihar.gov.in/', btn: 'Open CSBC ↗' },
+      { name: 'BSSC Admit Card Portal', desc: 'Admit card notices from Bihar Staff Selection Commission.', url: 'https://bssc.bihar.gov.in/', btn: 'Open BSSC ↗' },
+      { name: 'SSC Official Portal', desc: 'Admit cards and exam city details for SSC exams.', url: 'https://ssc.gov.in/', btn: 'Open SSC ↗' },
+      { name: 'BSEB Intermediate / BBOSE', desc: 'Bihar Board Intermediate and BBOSE exam admit cards.', url: 'https://intermediate.biharboardonline.com/', btn: 'Open BSEB ↗' },
+
+    ]
+  },
+  result: {
+    title: 'Result Check – Results & Scorecards',
+    desc: 'Verified official portals to check government exam and board results.',
+    note: 'Keep your roll number or registration number ready before checking results.',
+    items: [
+      { name: 'BPSC Results', desc: 'Preliminary, mains, and final results for BPSC exams.', url: 'https://bpsc.bihar.gov.in/', btn: 'Check BPSC Results ↗' },
+      { name: 'SSC Results & Answer Key', desc: 'SSC CGL, CHSL, GD, MTS results and scorecards.', url: 'https://ssc.gov.in/', btn: 'Open SSC Portal ↗' },
+      { name: 'BSEB / BBOSE Portal', desc: 'Bihar Board Intermediate and BBOSE result links.', url: 'https://intermediate.biharboardonline.com/', btn: 'Open BSEB Portal ↗' },
+      { name: 'CSBC (Bihar Police) Results', desc: 'Bihar Police recruitment exam results and merit lists.', url: 'https://csbc.bihar.gov.in/', btn: 'Check CSBC Results ↗' },
+
+    ]
+  },
+  scholarship: {
+    title: 'Scholarship Form – Official Portals',
+    desc: 'Official portals for major Bihar state and central government scholarship schemes.',
+    note: 'Keep Aadhaar bank seeding (DBT), income/caste certificates, and college bonafide ready before applying.',
+    items: [
+      { name: 'Bihar Post Matric Scholarship (PMS)', desc: 'Official Bihar government portal for BC/EBC and SC/ST students.', url: 'https://pmsonline.bihar.gov.in/', btn: 'Open PMS Portal ↗' },
+      { name: 'Medhasoft Bihar (e-Labharthi)', desc: 'Mukhyamantri Kanya Utthan and Bihar Board scholarship schemes.', url: 'https://medhasoft.bihar.gov.in/Medhasoft/Default.aspx', btn: 'Open Medhasoft ↗' },
+      { name: 'National Scholarship Portal (NSP)', desc: 'Central government scholarships and One Time Registration (OTR).', url: 'https://scholarships.gov.in/', btn: 'Open NSP Portal ↗' }
+    ]
+  },
+  pan: {
+    title: 'PAN Services – New PAN, Correction & e-PAN',
+    desc: 'Official links for new PAN card applications, corrections, reprints, and instant e-PAN.',
+    note: 'Protean and UTIITSL are the official agencies authorized by the Income Tax Department.',
+    items: [
+      { name: 'Protean (NSDL) Online PAN', desc: 'New PAN application, corrections/updates, and reprint services.', url: 'https://onlineservices.proteantech.in/paam/endUserRegisterContact.html', btn: 'Open Protean Portal ↗' },
+      { name: 'UTIITSL PAN Card Services', desc: 'New PAN apply, e-PAN download, corrections, and status tracking.', url: 'https://www.pan.utiitsl.com/', btn: 'Open UTIITSL Portal ↗' },
+      { name: 'Income Tax Instant e-PAN', desc: 'Free instant digital e-PAN guide using Aadhaar and OTP.', url: 'https://www.incometax.gov.in/iec/foportal/help/how-to-generate-instant-e-pan', btn: 'e-PAN Help ↗' }
+    ]
+  },
+  other: {
+    title: 'Other Digital Services – Citizen Portals',
+    desc: 'Caste/income/residence certificates, land records, driving license, voter ID, and digital documents.',
+    note: 'Enter OTP only on official websites and always log out on shared computers.',
+    items: [
+      { name: 'RTPS Bihar (ServicePlus)', desc: 'Caste, income, and residence certificate applications, status, and download.', url: 'https://serviceonline.bihar.gov.in/', btn: 'Open RTPS Portal ↗' },
+      { name: 'BiharBhumi', desc: 'Mutation, jamabandi register, LPC, parimarjan plus, and land revenue.', url: 'https://biharbhumi.bihar.gov.in/', btn: 'Open BiharBhumi ↗' },
+      { name: 'Parivahan Sewa', desc: 'Driving license, learner license, vehicle RC, and e-Challan services.', url: 'https://parivahan.gov.in/hi', btn: 'Open Parivahan ↗' },
+      { name: 'Voter Services (ECI)', desc: 'New voter ID, corrections, application tracking, and e-EPIC download.', url: 'https://www.eci.gov.in/electors', btn: 'Open ECI Portal ↗' },
+      { name: 'DigiLocker', desc: 'Verified digital documents such as marksheets, PAN, and driving licenses.', url: 'https://www.digilocker.gov.in/', btn: 'Open DigiLocker ↗' },
+      { name: 'myAadhaar (UIDAI)', desc: 'Aadhaar download, document update, address update, and status.', url: 'https://myaadhaar.uidai.gov.in/', btn: 'Open myAadhaar ↗' }
+    ]
+  }
+};
+
+function getCatLabel(cat){
+  if(currentLang === 'en') return CAT_LABELS_EN[cat] || CAT_LABELS_EN.general;
+  return (CATEGORY_META[cat] || CATEGORY_META.general).label;
+}
+
+function toggleLanguage(){
+  currentLang = currentLang === 'hi' ? 'en' : 'hi';
+  safeSet(LANG_KEY, currentLang);
+  applyLanguage();
+}
+
+function applyLanguage(){
+  const t = I18N[currentLang];
+  document.documentElement.lang = currentLang;
+  document.getElementById('pillHi').classList.toggle('active', currentLang === 'hi');
+  document.getElementById('pillEn').classList.toggle('active', currentLang === 'en');
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(t[key]) el.textContent = t[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-placeholder');
+    if(t[key]) el.setAttribute('placeholder', t[key]);
+  });
+
+  // Update notice filter chips
+  document.querySelectorAll('#noticeFilters .filter-chip').forEach(btn=>{
+    const cat = btn.dataset.cat;
+    btn.textContent = cat === 'all' ? t.allFilter : getCatLabel(cat);
+  });
+
+  // Update quick city 'all' chip
+  const allCityBtn = document.querySelector('#quickCityChips .filter-chip[data-city="all"]');
+  if(allCityBtn) allCityBtn.textContent = t.allCities;
+
+  // Update citySelect first option
+  const firstOpt = document.querySelector('#citySelect option[value="all"]');
+  if(firstOpt) firstOpt.textContent = t.allCitiesOpt;
+
+  // Update university cards button text
+  document.querySelectorAll('#universityGrid .university a').forEach(a=>{
+    a.textContent = t.uniPortalBtn;
+  });
+
+  // Update login button label according to auth state
+  const loginBtnLbl = document.getElementById('loginBtnLabel');
+  if(loginBtnLbl) loginBtnLbl.textContent = isLoggedIn ? t.loggedInBtn : t.loginBtn;
+  const catSel = document.getElementById('mNoticeCategory');
+  if(catSel){
+    Array.from(catSel.options).forEach(opt=>{
+      opt.textContent = getCatLabel(opt.value);
+    });
+  }
+  if(isLoggedIn) renderModalNotices();
+
+  const shayariEl = document.getElementById('shayariText');
+  if(shayariEl){
+    shayariEl.innerHTML = `${t.shayariLine1}<br>${t.shayariLine2}`;
+  }
+
+  renderLiveNotices();
+  const nwAllOpt = document.querySelector('#nwTownSelect option[value="all"]');
+  if(nwAllOpt) nwAllOpt.textContent = t.nwAllTowns;
+  const nwAllChip = document.querySelector('#nwStreamChips .filter-chip[data-stream="all"]');
+  if(nwAllChip) nwAllChip.textContent = t.nwAllStreams;
+  renderNawadaPortal();
+
+  // If a non-college service detail panel is open, re-render it in the chosen language
+  if(activeServiceKey && activeServiceKey !== 'college'){
+    const prev = activeServiceKey;
+    activeServiceKey = null;
+    openService(prev, false);
+  }
+}
+
+const STORAGE_KEY = 'ranjanaNoticesV2';
+const LEGACY_KEY = 'ranjanaNotices';
+
+const CATEGORY_META = {
+  form: { label: 'नया फॉर्म', cls: 'form' },
+  admit: { label: 'एडमिट कार्ड', cls: 'admit' },
+  result: { label: 'रिजल्ट', cls: 'result' },
+  scholarship: { label: 'स्कॉलरशिप', cls: 'scholarship' },
+  pan: { label: 'PAN / दस्तावेज़', cls: 'pan' },
+  general: { label: 'अन्य सूचना', cls: 'general' }
+};
+
+const SERVICE_DATA = {
+  form: {
+    title: 'Online Form Apply – आधिकारिक पोर्टल',
+    desc: 'सरकारी नौकरी और बोर्ड परीक्षाओं के ऑनलाइन आवेदन के लिए सीधे आधिकारिक वेबसाइट खोलें।',
+    note: 'किसी भी फॉर्म को भरने से पहले विज्ञापन/नोटिफिकेशन, अंतिम तिथि और आवश्यक दस्तावेज़ ध्यान से जाँच लें।',
+    items: [
+      { name: 'BPSC Online Application Portal', desc: 'One Time Registration (OTR) और BPSC परीक्षा फॉर्म आवेदन।', url: 'https://onlinebpsc.bihar.gov.in/', btn: 'आवेदन पोर्टल खोलें ↗' },
+      { name: 'BPSC Official Website', desc: 'नए विज्ञापन, महत्वपूर्ण सूचनाएँ और परीक्षा कार्यक्रम।', url: 'https://bpsc.bihar.gov.in/', btn: 'BPSC पोर्टल खोलें ↗' },
+      { name: 'BSSC (Bihar Staff Selection Commission)', desc: 'बिहार कर्मचारी चयन आयोग के विज्ञापन और नोटिस बोर्ड।', url: 'https://bssc.bihar.gov.in/', btn: 'BSSC पोर्टल खोलें ↗' },
+      { name: 'CSBC (Bihar Police Constable)', desc: 'बिहार पुलिस सिपाही व अन्य भर्तियों के ऑनलाइन आवेदन।', url: 'https://csbc.bihar.gov.in/', btn: 'CSBC पोर्टल खोलें ↗' },
+      { name: 'SSC (Staff Selection Commission)', desc: 'SSC CGL, CHSL, MTS, GD और अन्य केंद्रीय भर्ती फॉर्म।', url: 'https://ssc.gov.in/', btn: 'SSC पोर्टल खोलें ↗' },
+      { name: 'Bihar Board (BSEB Intermediate)', desc: 'इंटरमीडिएट रजिस्ट्रेशन व परीक्षा फॉर्म पोर्टल।', url: 'https://intermediate.biharboardonline.com/', btn: 'BSEB पोर्टल खोलें ↗' }
+    ]
+  },
+  admit: {
+    title: 'Admit Card – परीक्षा प्रवेश पत्र',
+    desc: 'अपने परीक्षा बोर्ड या आयोग की आधिकारिक वेबसाइट से सीधे Admit Card डाउनलोड करें।',
+    note: 'विश्वविद्यालय परीक्षाओं के Admit Card के लिए नीचे दिए गए "University Portal" से अपने विश्वविद्यालय की वेबसाइट चुनें।',
+    items: [
+      { name: 'BPSC Admit Card & Notices', desc: 'BPSC की प्रारंभिक, मुख्य व साक्षात्कार परीक्षा प्रवेश पत्र।', url: 'https://bpsc.bihar.gov.in/', btn: 'BPSC खोलें ↗' },
+      { name: 'CSBC (Bihar Police) e-Admit Card', desc: 'लिखित परीक्षा व PST/PET के ई-एडमिट कार्ड और सूचनाएँ।', url: 'https://csbc.bihar.gov.in/', btn: 'CSBC खोलें ↗' },
+      { name: 'BSSC Admit Card Portal', desc: 'बिहार कर्मचारी चयन आयोग के एडमिट कार्ड नोटिस।', url: 'https://bssc.bihar.gov.in/', btn: 'BSSC खोलें ↗' },
+      { name: 'SSC Official Portal', desc: 'SSC परीक्षाओं के एडमिट कार्ड और एग्जाम सिटी विवरण।', url: 'https://ssc.gov.in/', btn: 'SSC खोलें ↗' },
+      { name: 'BSEB Intermediate / BBOSE', desc: 'बिहार बोर्ड इंटरमीडिएट एवं BBOSE परीक्षा प्रवेश पत्र।', url: 'https://intermediate.biharboardonline.com/', btn: 'BSEB खोलें ↗' },
+
+    ]
+  },
+  result: {
+    title: 'Result Check – रिजल्ट और स्कोरकार्ड',
+    desc: 'सरकारी परीक्षाओं और बोर्ड रिजल्ट की जाँच के लिए नीचे सत्यापित आधिकारिक पोर्टल दिए गए हैं।',
+    note: 'रोल नंबर/रजिस्ट्रेशन नंबर पास रखें। विश्वविद्यालय के रिजल्ट देखने के लिए अपने विश्वविद्यालय का पोर्टल खोलें।',
+    items: [
+      { name: 'BPSC Results', desc: 'BPSC परीक्षाओं के प्रारंभिक, मुख्य और अंतिम परिणाम।', url: 'https://bpsc.bihar.gov.in/', btn: 'BPSC रिजल्ट देखें ↗' },
+      { name: 'SSC Results & Answer Key', desc: 'SSC CGL, CHSL, GD, MTS रिजल्ट व स्कोरकार्ड।', url: 'https://ssc.gov.in/', btn: 'SSC पोर्टल खोलें ↗' },
+      { name: 'BSEB / BBOSE Portal', desc: 'बिहार बोर्ड इंटरमीडिएट और BBOSE परिणाम लिंक।', url: 'https://intermediate.biharboardonline.com/', btn: 'BSEB पोर्टल खोलें ↗' },
+      { name: 'CSBC (Bihar Police) Results', desc: 'बिहार पुलिस भर्ती परीक्षा परिणाम व मेरिट सूची।', url: 'https://csbc.bihar.gov.in/', btn: 'CSBC रिजल्ट देखें ↗' },
+
+    ]
+  },
+  scholarship: {
+    title: 'Scholarship Form – छात्रवृत्ति पोर्टल',
+    desc: 'बिहार राज्य व केंद्र सरकार की प्रमुख छात्रवृत्ति योजनाओं के लिए आधिकारिक आवेदन लिंक।',
+    note: 'आवेदन से पहले आधार बैंक सीडिंग (DBT), आय/जाति प्रमाण पत्र और कॉलेज बोनाफाइड तैयार रखें।',
+    items: [
+      { name: 'Bihar Post Matric Scholarship (PMS)', desc: 'BC/EBC और SC/ST छात्र-छात्राओं के लिए बिहार सरकार का आधिकारिक पोर्टल।', url: 'https://pmsonline.bihar.gov.in/', btn: 'PMS पोर्टल खोलें ↗' },
+      { name: 'Medhasoft Bihar (ई-लाभार्थी)', desc: 'मुख्यमंत्री कन्या उत्थान और बिहार बोर्ड छात्रवृत्ति योजनाएँ।', url: 'https://medhasoft.bihar.gov.in/Medhasoft/Default.aspx', btn: 'Medhasoft खोलें ↗' },
+      { name: 'National Scholarship Portal (NSP)', desc: 'केंद्र सरकार की छात्रवृत्तियाँ व One Time Registration (OTR)।', url: 'https://scholarships.gov.in/', btn: 'NSP पोर्टल खोलें ↗' }
+    ]
+  },
+  pan: {
+    title: 'PAN Services – नया पैन, सुधार व e-PAN',
+    desc: 'नए पैन कार्ड आवेदन, नाम/जन्मतिथि सुधार, रिप्रिंट और इंस्टेंट e-PAN के लिए आधिकारिक लिंक।',
+    note: 'आयकर विभाग द्वारा नए पैन आवेदन और सुधार के लिए Protean और UTIITSL अधिकृत एजेंसियाँ हैं।',
+    items: [
+      { name: 'Protean (NSDL) Online PAN', desc: 'नया पैन कार्ड आवेदन, बदलाव/सुधार और पैन रिप्रिंट सेवा।', url: 'https://onlineservices.proteantech.in/paam/endUserRegisterContact.html', btn: 'Protean पोर्टल खोलें ↗' },
+      { name: 'UTIITSL PAN Card Services', desc: 'नया पैन आवेदन, e-PAN डाउनलोड, सुधार और स्टेटस ट्रैक।', url: 'https://www.pan.utiitsl.com/', btn: 'UTIITSL पोर्टल खोलें ↗' },
+      { name: 'Income Tax Instant e-PAN', desc: 'आधार व OTP द्वारा निशुल्क इंस्टेंट डिजिटल e-PAN सहायता।', url: 'https://www.incometax.gov.in/iec/foportal/help/how-to-generate-instant-e-pan', btn: 'e-PAN जानकारी ↗' }
+    ]
+  },
+  other: {
+    title: 'Other Digital Services – अन्य सरकारी डिजिटल सेवाएँ',
+    desc: 'जाति/आय/निवास प्रमाण पत्र, ज़मीन रिकॉर्ड, ड्राइविंग लाइसेंस, वोटर और डिजिटल दस्तावेज़ सेवाएँ।',
+    note: 'किसी भी सेवा में OTP केवल आधिकारिक वेबसाइट पर स्वयं दर्ज करें और साझा कंप्यूटर पर लॉगआउट ज़रूर करें।',
+    items: [
+      { name: 'RTPS Bihar (ServicePlus)', desc: 'जाति, आय, आवासीय प्रमाण पत्र आवेदन, स्टेटस और डाउनलोड।', url: 'https://serviceonline.bihar.gov.in/', btn: 'RTPS पोर्टल खोलें ↗' },
+      { name: 'BiharBhumi (बिहारभूमि)', desc: 'दाखिल-खारिज, जमाबंदी पंजी, LPC, परिमार्जन प्लस और भू-लगान।', url: 'https://biharbhumi.bihar.gov.in/', btn: 'बिहारभूमि खोलें ↗' },
+      { name: 'Parivahan Sewa (परिवहन)', desc: 'ड्राइविंग लाइसेंस, लर्नर लाइसेंस, वाहन RC और ई-चालान।', url: 'https://parivahan.gov.in/hi', btn: 'Parivahan खोलें ↗' },
+      { name: 'Voter Services (ECI)', desc: 'नया वोटर कार्ड, सुधार, आवेदन स्थिति और e-EPIC डाउनलोड।', url: 'https://www.eci.gov.in/electors', btn: 'ECI पोर्टल खोलें ↗' },
+      { name: 'DigiLocker', desc: 'मार्कशीट, पैन, ड्राइविंग लाइसेंस जैसे सत्यापित डिजिटल दस्तावेज़।', url: 'https://www.digilocker.gov.in/', btn: 'DigiLocker खोलें ↗' },
+      { name: 'myAadhaar (UIDAI)', desc: 'आधार डाउनलोड, डॉक्यूमेंट अपडेट, पता सुधार और स्टेटस।', url: 'https://myaadhaar.uidai.gov.in/', btn: 'myAadhaar खोलें ↗' }
+    ]
+  }
+};
+
+const DEFAULT_NOTICES = [
+  {
+    id: 'n-default-1',
+    text: 'BPSC के नए विज्ञापन, परीक्षा कार्यक्रम और OTR आवेदन के लिए आधिकारिक पोर्टल देखें या दुकान पर संपर्क करें।',
+    cat: 'form',
+    url: 'https://bpsc.bihar.gov.in/',
+    date: 'महत्वपूर्ण सूचना'
+  },
+  {
+    id: 'n-default-2',
+    text: 'बिहार पोस्ट मैट्रिक छात्रवृत्ति (PMS) में आधार बैंक सीडिंग (DBT) और आय/जाति प्रमाण पत्र अपडेट ज़रूरी है।',
+    cat: 'scholarship',
+    url: 'https://pmsonline.bihar.gov.in/',
+    date: 'छात्रवृत्ति अपडेट'
+  },
+  {
+    id: 'n-default-3',
+    text: 'जाति, आय और आवासीय प्रमाण पत्र (RTPS Bihar) व बिहारभूमि से जुड़े ऑनलाइन कार्यों के लिए संपर्क करें।',
+    cat: 'general',
+    url: 'https://serviceonline.bihar.gov.in/',
+    date: 'दस्तावेज़ सेवा'
+  }
+];
+
+let currentFilter = 'all';
+let activeServiceKey = null;
+
+function safeGet(key){
+  try{ return localStorage.getItem(key); }catch(e){ return null; }
+}
+function safeSet(key, val){
+  try{ localStorage.setItem(key, val); }catch(e){}
+}
+
+function getNotices(){
+  const raw = safeGet(STORAGE_KEY);
+  if(raw){
+    try{
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed)) return parsed;
+    }catch(e){}
+  }
+  // Migrate legacy string notices if present
+  const legacyRaw = safeGet(LEGACY_KEY);
+  if(legacyRaw){
+    try{
+      const legacy = JSON.parse(legacyRaw);
+      if(Array.isArray(legacy) && legacy.length){
+        const migrated = legacy.map((item, idx)=>({
+          id: 'n-leg-' + idx + '-' + Date.now(),
+          text: String(item),
+          cat: 'general',
+          url: '',
+          date: 'पुरानी सूचना'
+        }));
+        safeSet(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+    }catch(e){}
+  }
+  safeSet(STORAGE_KEY, JSON.stringify(DEFAULT_NOTICES));
+  return DEFAULT_NOTICES.slice();
+}
+
+
+
+function safeUrl(url){
+  if(!url) return '';
+  const trimmed = url.trim();
+  if(/^https?:\/\//i.test(trimmed)) return trimmed;
+  return '';
+}
+
+
+
+/* Render Live Notice Board & Ticker */
+function renderLiveNotices(){
+  const all = getNotices();
+  const ticker = document.getElementById('tickerContent');
+  if(!all.length){
+    ticker.textContent = I18N[currentLang].emptyTicker;
+  }else{
+    ticker.innerHTML = '';
+    all.slice(0,6).forEach((n)=>{
+      const span = document.createElement('span');
+      span.className = 'ticker-item';
+      const noticeObj = (currentLang === 'en' && DEFAULT_NOTICES_EN[n.id]) ? { ...n, ...DEFAULT_NOTICES_EN[n.id] } : n;
+      span.textContent = `• [${getCatLabel(n.cat)}] ${noticeObj.text} `;
+      const u = safeUrl(n.url);
+      if(u){
+        const a = document.createElement('a');
+        a.href = u;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = I18N[currentLang].openLink;
+        span.appendChild(a);
+      }
+      ticker.appendChild(span);
+    });
+  }
+
+  const listEl = document.getElementById('publicNoticeList');
+  listEl.innerHTML = '';
+  const filtered = currentFilter === 'all' ? all : all.filter(n => n.cat === currentFilter);
+  if(!filtered.length){
+    const empty = document.createElement('p');
+    empty.className = 'hint';
+    empty.style.margin = '4px 0';
+    empty.textContent = I18N[currentLang].noNotices;
+    listEl.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach((n, idx)=>{
+    const meta = CATEGORY_META[n.cat] || CATEGORY_META.general;
+    const card = document.createElement('article');
+    card.className = `notice-card cat-${meta.cls}`;
+
+    const body = document.createElement('div');
+    body.className = 'notice-body';
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'notice-meta';
+
+    const noticeObj = (currentLang === 'en' && DEFAULT_NOTICES_EN[n.id]) ? { ...n, ...DEFAULT_NOTICES_EN[n.id] } : n;
+    const tag = document.createElement('span');
+    tag.className = `cat-tag ${meta.cls}`;
+    tag.textContent = getCatLabel(n.cat);
+    metaRow.appendChild(tag);
+
+    if(idx === 0 && currentFilter === 'all'){
+      const newBadge = document.createElement('span');
+      newBadge.className = 'new-tag';
+      newBadge.textContent = 'NEW';
+      metaRow.appendChild(newBadge);
+    }
+
+    if(n.date){
+      const d = document.createElement('span');
+      d.className = 'notice-date';
+      d.textContent = noticeObj.date;
+      metaRow.appendChild(d);
+    }
+
+    const text = document.createElement('p');
+    text.className = 'notice-text';
+    text.textContent = noticeObj.text;
+
+    body.append(metaRow, text);
+    card.appendChild(body);
+
+    const u = safeUrl(n.url);
+    if(u){
+      const a = document.createElement('a');
+      a.className = 'notice-link';
+      a.href = u;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = I18N[currentLang].openPortal;
+      card.appendChild(a);
+    }
+
+    listEl.appendChild(card);
+  });
+}
+
+/* Service panel switching */
+function closeServicePanels(){
+  activeServiceKey = null;
+  document.getElementById('serviceDetail').classList.remove('show');
+  const nw = document.getElementById('nawadaPortal');
+  if(nw) nw.classList.remove('show');
+  document.querySelectorAll('.service[data-service]').forEach(btn=>btn.classList.remove('active'));
+}
+
+function openService(key, scroll = true){
+  const detailSec = document.getElementById('serviceDetail');
+
+  if(activeServiceKey === key && scroll){
+    closeServicePanels();
+    return;
+  }
+
+  activeServiceKey = key;
+  document.querySelectorAll('.service[data-service]').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.service === key);
+  });
+
+  const nwSec = document.getElementById('nawadaPortal');
+  if(key === 'nawada'){
+    detailSec.classList.remove('show');
+    if(nwSec){
+      nwSec.classList.add('show');
+      renderNawadaPortal();
+      if(scroll) nwSec.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    return;
+  }
+  if(nwSec) nwSec.classList.remove('show');
+
+  const data = (currentLang === 'en' ? SERVICE_DATA_EN[key] : SERVICE_DATA[key]) || SERVICE_DATA[key];
+  if(!data) return;
+
+  document.getElementById('serviceDetailTitle').textContent = data.title;
+  document.getElementById('serviceDetailDesc').textContent = data.desc;
+  document.getElementById('serviceDetailNote').textContent = data.note || '';
+
+  const grid = document.getElementById('serviceDetailGrid');
+  grid.innerHTML = '';
+  data.items.forEach(item=>{
+    const card = document.createElement('article');
+    card.className = 'portal-card';
+
+    const top = document.createElement('div');
+    const h3 = document.createElement('h3');
+    h3.textContent = item.name;
+    const p = document.createElement('p');
+    p.textContent = item.desc;
+    top.append(h3, p);
+    card.appendChild(top);
+
+    if(item.action === 'college'){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-green';
+      btn.style.alignSelf = 'flex-start';
+      btn.textContent = item.btn;
+      btn.addEventListener('click', ()=>openService('nawada', true));
+      card.appendChild(btn);
+    }else if(item.url){
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = item.btn;
+      card.appendChild(a);
+    }
+
+    grid.appendChild(card);
+  });
+
+  detailSec.classList.add('show');
+  if(scroll) detailSec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+const CITY_COLLEGES = [
+  // Patna (Patna University)
+  { city: 'Patna', name: 'Patna College', uni: 'Patna University', url: 'https://www.pup.ac.in/' },
+  { city: 'Patna', name: 'Patna Science College', uni: 'Patna University', url: 'https://www.pup.ac.in/' },
+  { city: 'Patna', name: 'B.N. College (Bihar National College)', uni: 'Patna University', url: 'https://www.pup.ac.in/' },
+  { city: 'Patna', name: 'Magadh Mahila College', uni: 'Patna University', url: 'https://www.pup.ac.in/' },
+  { city: 'Patna', name: "Patna Women's College", uni: 'Patna University', url: 'https://www.pup.ac.in/' },
+  { city: 'Patna', name: 'Vanijya Mahavidyalaya', uni: 'Patna University', url: 'https://www.pup.ac.in/' },
+  { city: 'Patna', name: 'Patna Law College', uni: 'Patna University', url: 'https://www.pup.ac.in/' },
+  { city: 'Patna', name: 'College of Arts & Crafts', uni: 'Patna University', url: 'https://www.pup.ac.in/' },
+  // Patna (Patliputra University)
+  { city: 'Patna', name: 'Anugrah Narayan College (A.N. College)', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'College of Commerce, Arts and Science', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'B.D. College, Patna', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: "J.D. Women's College", uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'Sri Arvind Mahila College', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'Ganga Devi Mahila College', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'Sri Guru Gobind Singh College', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'Ram Krishna Dwarika College', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'B.S. College, Danapur', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'Jagat Narain Lal College, Khagaul', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'Mahila College, Khagaul', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'A.N.S. College, Barh', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'R.L.S.Y. College, Bakhtiyarpur', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Patna', name: 'Ram Ratan Singh College, Mokama', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  // Biharsharif (Nalanda)
+  { city: 'Biharsharif', name: 'Nalanda College, Biharsharif', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Biharsharif', name: 'Nalanda Mahila College', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Biharsharif', name: 'Kisan College, Sohsarai', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  { city: 'Biharsharif', name: 'S.U. College, Hilsa', uni: 'Patliputra University (PPU)', url: 'https://ppup.ac.in/' },
+  // Muzaffarpur (BRABU)
+  { city: 'Muzaffarpur', name: 'L.S. College (Langat Singh College)', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'M.D.D.M. College', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'R.D.S. College (Ramdayalu Singh College)', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'Dr. R.M.L.S. College', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'M.P. Sinha Science College', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'R.B.B.M. College', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'Nitishwar Singh College', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'Rameshwar Singh College', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'L.N.T. College', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Muzaffarpur', name: 'M.S.K.B. College', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  // Hajipur
+  { city: 'Hajipur', name: 'R.N. College, Hajipur', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Hajipur', name: 'Vaishali Mahila College, Hajipur', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Hajipur', name: 'Jamunilal College, Hajipur', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Hajipur', name: 'D.C. College, Hajipur', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  // Sitamarhi
+  { city: 'Sitamarhi', name: 'S.R.K.G. College, Sitamarhi', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Sitamarhi', name: 'S.L.K. College, Sitamarhi', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Sitamarhi', name: 'R.S.S. Science College, Sitamarhi', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Sitamarhi', name: 'R.S.S. Mahila College, Sitamarhi', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  // Motihari
+  { city: 'Motihari', name: 'M.S. College (Munshi Singh College)', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Motihari', name: "Dr. S.K. Sinha Women's College", uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Motihari', name: 'S.N.S. College, Motihari', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Motihari', name: 'L.N.D. College, Motihari', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  // Bettiah
+  { city: 'Bettiah', name: 'M.J.K. College, Bettiah', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  { city: 'Bettiah', name: 'R.L.S.Y. College, Bettiah', uni: 'BRABU, Muzaffarpur', url: 'https://brabu.ac.in/' },
+  // Darbhanga (LNMU)
+  { city: 'Darbhanga', name: 'C.M. College, Darbhanga', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Darbhanga', name: 'C.M. Science College, Darbhanga', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Darbhanga', name: 'C.M. Law College, Darbhanga', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Darbhanga', name: 'Marwari College, Darbhanga', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Darbhanga', name: 'M.R.M. College, Darbhanga', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Darbhanga', name: 'K.S. College, Laheriasarai', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Darbhanga', name: 'M.K. College, Laheriasarai', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Darbhanga', name: 'Millat College, Laheriasarai', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Darbhanga', name: 'M.L.S.M. College, Darbhanga', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  // Madhubani
+  { city: 'Madhubani', name: 'R.K. College, Madhubani', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Madhubani', name: 'J.N. College, Madhubani', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Madhubani', name: 'J.M.D.P.L. Mahila College', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Madhubani', name: 'B.M. College, Rahika', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Madhubani', name: 'R.N. College, Pandaul', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  // Samastipur
+  { city: 'Samastipur', name: 'Samastipur College', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Samastipur', name: "Women's College, Samastipur", uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Samastipur', name: 'B.R.B. College, Samastipur', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Samastipur', name: 'Dr. L.K.V.D. College, Tajpur', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  // Begusarai
+  { city: 'Begusarai', name: 'G.D. College, Begusarai', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Begusarai', name: 'S.K.M. College, Begusarai', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Begusarai', name: 'R.C.S. College, Manjhaul', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  { city: 'Begusarai', name: 'A.P.S.M. College, Barauni', uni: 'LNMU, Darbhanga', url: 'https://lnmu.ac.in/' },
+  // Bhagalpur (TMBU)
+  { city: 'Bhagalpur', name: 'T.N.B. College, Bhagalpur', uni: 'TMBU, Bhagalpur', url: 'https://tmbuniv.ac.in/' },
+  { city: 'Bhagalpur', name: 'S.M. College, Bhagalpur (Women)', uni: 'TMBU, Bhagalpur', url: 'https://tmbuniv.ac.in/' },
+  { city: 'Bhagalpur', name: 'College of Teacher Education, Bhagalpur', uni: 'TMBU, Bhagalpur', url: 'https://tmbuniv.ac.in/' },
+  // Gaya (Magadh University)
+  { city: 'Gaya', name: 'Gaya College, Gaya', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Gaya', name: 'G.B.M. College, Gaya', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Gaya', name: 'J.J. College, Gaya', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Gaya', name: 'A.M. College, Gaya', uni: 'Magadh University, Bodh Gaya', url: '' },
+  // Aurangabad
+  { city: 'Aurangabad', name: 'R.L.S.Y. College, Aurangabad', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Aurangabad', name: 'K.S.M. College, Aurangabad', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Aurangabad', name: 'A.N.S. College, Nabinagar', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Aurangabad', name: 'Daudnagar College, Daudnagar', uni: 'Magadh University, Bodh Gaya', url: '' },
+  // Nawada (Complete District Colleges List)
+  { city: 'Nawada', name: 'K.L.S. College (Kanhai Lal Sahu College), Nawada', uni: 'Magadh University, Bodh Gaya', url: 'http://www.klscollegenawada.org/' },
+  { city: 'Nawada', name: "R.M.W. College (Rajendra Memorial Women's College), Nawada", uni: 'Magadh University, Bodh Gaya', url: 'http://www.rmwcollege.in/' },
+  { city: 'Nawada', name: 'S.N. Sinha College, Warisaliganj', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'T.S. College, Hisua', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'R.P. College, Matuk Bigha, Hisua', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Mahila College, Warisaliganj', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Rajkiya Degree Mahavidyalaya, Govindpur', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Rajkiya Degree Mahavidyalaya, Kashichak', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Rajkiya Degree Mahavidyalaya, Akbarpur', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Rajkiya Degree Mahavidyalaya, Meskaur', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Krishak College, Dewdha, Pakribarawan', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'S.K.M. College, Nawada', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'S.R.S. College, Nawada', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Ravi Kant Poonam College, Nawada', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Saptrishi College, Nawada', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'S.A. College, Nawada', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Guro Binda College, Nawada', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Suresh Radhika College, Maya Bigha, Kadirganj', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Triveni Satyabhama College, Nawada', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Government Engineering College (GEC), Nawada', uni: 'Bihar Engineering University', url: 'https://bshec.bihar.gov.in/universities-colleges/universities/' },
+  { city: 'Nawada', name: 'Government Polytechnic, Nawada', uni: 'SBTE / AICTE Approved', url: 'https://www.gpnawada.org/' },
+  { city: 'Nawada', name: 'Nawada Vidhi Mahavidyalaya (Law College)', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Guro Binda College of Pharmaceutical Sciences', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'DIET, Nawada (District Institute of Education & Training)', uni: 'SCERT / Education Dept. Bihar', url: 'https://nawada.nic.in/public-utility-category/college/' },
+  { city: 'Nawada', name: 'Ganauri Ramkali Teachers Training College', uni: 'MMH Arabic & Persian University', url: 'https://mmhapu.ac.in/' },
+  { city: 'Nawada', name: 'Baidyanath College of Education', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Jehal Parsad Teachers Training College', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Modern College of Education', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Ravi Kant Punam B.Ed. College', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Triveni College of Education', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'Modern Institute of Higher Education', uni: 'Magadh University, Bodh Gaya', url: '' },
+  { city: 'Nawada', name: 'ANM School, Rajauli, Nawada', uni: 'Bihar Health Dept.', url: 'https://nawada.nic.in/public-utility-category/college/' },
+  { city: 'Nawada', name: 'Magadh ANM Training School, Nawada', uni: 'Health / Nursing Council', url: 'https://nawada.nic.in/public-utility-category/college/' },
+  { city: 'Nawada', name: 'Nawada College of Nursing, Ashok Nagar', uni: 'Health / Nursing Council', url: 'https://nawada.nic.in/public-utility-category/college/' },
+  { city: 'Nawada', name: 'Yogendra Institute of Nursing Training, Nawada', uni: 'BCECE / DCECE', url: 'https://nawada.nic.in/public-utility-category/college/' },
+  // Ara (VKSU)
+  { city: 'Ara', name: 'H.D. Jain College, Ara', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  { city: 'Ara', name: 'Maharaja College, Ara', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  { city: 'Ara', name: 'S.B. College, Ara', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  { city: 'Ara', name: 'Jagjiwan College, Ara', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  { city: 'Ara', name: 'M.M. Mahila College, Ara', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  // Sasaram (Rohtas)
+  { city: 'Sasaram', name: 'Sher Shah College, Sasaram', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  { city: 'Sasaram', name: 'S.P. Jain College, Sasaram', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  { city: 'Sasaram', name: 'Sri Shankar College, Sasaram', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  { city: 'Sasaram', name: 'Rohtas Mahila College, Sasaram', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  // Buxar
+  { city: 'Buxar', name: 'M.V. College, Buxar', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  { city: 'Buxar', name: 'D.K. College, Dumraon', uni: 'VKSU, Ara', url: 'https://www.vksu.ac.in/' },
+  // Purnea
+  { city: 'Purnea', name: 'Purnea College, Purnea', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Purnea', name: 'Purnea Mahila Mahavidyalaya', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Purnea', name: 'M.L. Arya College, Kasba', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Purnea', name: 'G.L.M. College, Banmankhi', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Purnea', name: 'R.L. College, Madhavnagar', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  // Katihar
+  { city: 'Katihar', name: 'D.S. College, Katihar', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Katihar', name: 'M.J.M. Mahila College, Katihar', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Katihar', name: 'K.B. Jha College, Katihar', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Katihar', name: 'R.D.S. College, Salmari', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  // Araria
+  { city: 'Araria', name: 'Araria College, Araria', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Araria', name: 'Forbesganj College, Forbesganj', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  // Kishanganj
+  { city: 'Kishanganj', name: 'Marwari College, Kishanganj', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  { city: 'Kishanganj', name: 'Nehru College, Bahadurganj', uni: 'Purnea University', url: 'https://www.purneauniversity.ac.in/' },
+  // Munger
+  { city: 'Munger', name: 'R.D. & D.J. College, Munger', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Munger', name: 'B.R.M. College, Munger', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Munger', name: 'J.M.S. College, Munger', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Munger', name: 'J.R.S. College, Jamalpur', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Munger', name: 'Jamalpur College, Jamalpur', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Munger', name: 'R.S. College, Tarapur', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  // Khagaria
+  { city: 'Khagaria', name: 'Koshi College, Khagaria', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Khagaria', name: 'Mahila College, Khagaria', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Khagaria', name: 'K.D.S. College, Gogri', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Khagaria', name: 'K.M.D. College, Parbatta', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  // Jamui
+  { city: 'Jamui', name: 'K.K.M. College, Jamui', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Jamui', name: 'D.S.M. College, Jhajha', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  // Lakhisarai
+  { city: 'Lakhisarai', name: 'K.S.S. College, Lakhisarai', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  { city: 'Lakhisarai', name: 'B.N.M. College, Barhiya', uni: 'Munger University', url: 'https://mungeruniversity.ac.in/' },
+  // Saharsa / Supaul (BNMU)
+  { city: 'Saharsa', name: 'Rajendra Mishra College, Saharsa', uni: 'BNMU, Madhepura', url: 'https://bnmu.ac.in/' },
+  { city: 'Saharsa', name: 'R.M.M. Law College, Saharsa', uni: 'BNMU, Madhepura', url: 'https://bnmu.ac.in/' },
+  { city: 'Saharsa', name: 'Maharaja Hariballav Memorial College', uni: 'BNMU, Madhepura', url: 'https://bnmu.ac.in/' },
+  { city: 'Supaul', name: 'Degree College, Triveniganj', uni: 'BNMU, Madhepura', url: 'https://bnmu.ac.in/' },
+  // Chapra (JPU)
+  { city: 'Chapra', name: 'Jagdam College, Chapra', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Chapra', name: 'Ganga Singh College, Chapra', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Chapra', name: 'Jaglal Choudhary College, Chapra', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Chapra', name: 'Ram Jaipal College, Chapra', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Chapra', name: 'Jai Prakash Mahila College, Chapra', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Chapra', name: 'P.C. Vigyan College, Chapra', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  // Siwan
+  { city: 'Siwan', name: 'D.A.V. PG College, Siwan', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Siwan', name: 'Raja Singh College, Siwan', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Siwan', name: 'Vidya Bhawan Mahila College, Siwan', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  // Gopalganj
+  { city: 'Gopalganj', name: 'Kamla Rai College, Gopalganj', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Gopalganj', name: 'Mahendra Mahila College, Gopalganj', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' },
+  { city: 'Gopalganj', name: 'Gopeshwar College, Hathwa', uni: 'JPU, Chapra', url: 'https://jpv.ac.in/' }
+];
+
+const QUICK_CITIES = ['all', 'Nawada', 'Patna', 'Muzaffarpur', 'Darbhanga', 'Gaya', 'Bhagalpur', 'Ara', 'Purnea', 'Munger', 'Chapra'];
+let selectedCity = 'all';
+
+
+
+const COLLEGE_DIRECT_SITES = {
+  "Patna College": "https://www.patnacollege.org",
+  "Patna Science College": "https://www.patnasciencecollege.ac.in/",
+  "B.N. College (Bihar National College)": "https://www.bncollegepatna.com",
+  "Magadh Mahila College": "https://www.magadhmahilacollege.org",
+  "Patna Women's College": "https://www.patnawomenscollege.in",
+  "Vanijya Mahavidyalaya": "https://www.vmpu.in",
+  "Patna Law College": "https://www.patnalawcollege.ac.in",
+  "College of Arts & Crafts": "https://www.collegeofartsandcraftspu.in",
+  "Anugrah Narayan College (A.N. College)": "https://www.ancpatna.ac.in",
+  "B.D. College, Patna": "https://bdcollegepatna.ac.in/",
+  "L.S. College (Langat Singh College)": "https://www.lscollege.ac.in",
+  "T.N.B. College, Bhagalpur": "https://tnbcollege.ac.in",
+  "S.M. College, Bhagalpur (Women)": "https://smcollege.ac.in",
+  "J.D. Women's College": "http://www.jdwcpatna.ac.in/",
+  "M.D.D.M. College": "https://www.mddmcollege.in/",
+  "R.D.S. College (Ramdayalu Singh College)": "https://www.rdscollege.ac.in/",
+  "C.M. College, Darbhanga": "https://www.cmclnmu.ac.in",
+  "C.M. Science College, Darbhanga": "https://www.cmsc.ac.in",
+  "C.M. Law College, Darbhanga": "https://cmlclnmu.org",
+  "Marwari College, Darbhanga": "https://www.marwaricollege.ac.in",
+  "M.R.M. College, Darbhanga": "https://www.mrmclnmu.ac.in",
+  "K.S. College, Laheriasarai": "https://www.kscollegelnmu.org",
+  "M.K. College, Laheriasarai": "https://www.mkcollegedbg.ac.in",
+  "Millat College, Laheriasarai": "https://www.millatcollege.ac.in",
+  "M.L.S.M. College, Darbhanga": "https://www.mlsmlnmu.ac.in",
+  "R.K. College, Madhubani": "https://www.rkclnmu.ac.in",
+  "J.N. College, Madhubani": "https://www.jncollegemdb.com",
+  "J.M.D.P.L. Mahila College": "https://www.jmdplmahilacollege.com",
+  "B.M. College, Rahika": "https://www.bmcollege.in",
+  "R.N. College, Pandaul": "https://www.rncollegepandaul.in",
+  "Gaya College, Gaya": "https://gayacollege.ac.in",
+  "G.B.M. College, Gaya": "https://gbmcollegegaya.ac.in",
+  "J.J. College, Gaya": "https://jjcollegegaya.ac.in",
+  "A.M. College, Gaya": "https://amcollegegaya.ac.in",
+  "R.L.S.Y. College, Aurangabad": "https://rlsyaurangabad.ac.in",
+  "K.S.M. College, Aurangabad": "https://ksmcaurangabad.org",
+  "A.N.S. College, Nabinagar": "https://anscnabinagar.org",
+  "Daudnagar College, Daudnagar": "https://daudnagarcollege.ac.in",
+  "K.L.S. College (Kanhai Lal Sahu College), Nawada": "http://www.klscollegenawada.org/",
+  "R.M.W. College (Rajendra Memorial Women's College), Nawada": "http://www.rmwcollege.in/",
+  "S.N. Sinha College, Warisaliganj": "https://snscwrs.ac.in/",
+  "T.S. College, Hisua": "https://tscollegehisua.in/",
+  "R.P. College, Matuk Bigha, Hisua": "https://www.rpcolleges.in/",
+  "S.R.S. College, Nawada": "https://www.sitaramsahucollege.com/",
+  "Government Engineering College (GEC), Nawada": "https://www.gecnawada.org.in/",
+  "Triveni College of Education": "https://www.tcenawada.com/",
+  "Government Polytechnic, Nawada": "https://www.gpnawada.org/",
+  "Ravi Kant Poonam College": "https://ravikantpunamcollege.org/",
+  "Warsi College, Pandey Gangout": "https://www.warsicollege.org.in/",
+  "Rajkiya Degree Mahavidyalaya, Sirdala (Kendua)": "https://www.rdmsirdala.com/",
+  "Saptrishi Degree College, Rajauli": "https://sdcrajauli.ac.in/",
+  "Devki Nandan Prasad Degree College": "https://dnpdegreecollege.com/",
+  "Nardiganj College, Nardiganj": "https://nardiganjcollege.ac.in/",
+  "Mahila College, Warisaliganj": "https://mahilacollegewrs.ac.in/",
+  "Rajkiya Degree Mahavidyalaya, Govindpur": "https://rdmgovindpur.com/",
+  "Rajkiya Degree Mahavidyalaya, Akbarpur": "https://www.rdmakbarpur.in/",
+  "S.K.M. College": "https://www.skmcollegenawada.in/",
+  "S.A. College": "https://sacollegenawada.in/",
+  "Guro Binda College": "https://www.gurobindacollege.in/",
+  "Suresh Radhika College, Maya Bigha": "https://sureshradhikacollege.com/",
+  "Triveni Satyabhama College": "https://tscollegehisua.in/",
+  "Nawada Vidhi Mahavidyalaya (Law College)": "https://nawadavidhi.ac.in/",
+  "Guro Binda College of Pharmaceutical Sciences": "http://www.gurobindacollegeofpharmaceuticalsciences.com/",
+  "DIET, Nawada": "http://dietnawada.in/",
+  "Ganauri Ramkali Teachers Training College": "https://www.grttcnawada.com/",
+  "Baidyanath College of Education": "https://www.bgoc.co.in/",
+  "Jehal Parsad Teachers Training College": "http://www.jpttc.org",
+  "Modern College of Education": "http://mcenawada.com/",
+  "Ravi Kant Punam B.Ed. College": "https://rkpbedcollege.org",
+  "Modern Institute of Higher Education": "http://www.mihenawada.org/",
+  "Magadh ANM Training School": "http://www.magadhanm.com/",
+  "Nawada College of Nursing": "http://nawadacollegeofnursing.com/",
+  "H.D. Jain College, Ara": "https://hdjaincollege.ac.in/",
+  "Purnea College, Purnea": "https://purneacollege.ac.in/",
+  "Purnea Mahila Mahavidyalaya": "http://www.purneamahilacollege.in/",
+  "M.L. Arya College, Kasba": "https://www.mlaryacollegekasba.ac.in/",
+  "G.L.M. College, Banmankhi": "https://www.glmcollege.ac.in/",
+  "D.S. College, Katihar": "https://www.dscollegekatihar.in/",
+  "M.J.M. Mahila College, Katihar": "https://www.mjmmahilacollege.ac.in/",
+  "K.B. Jha College, Katihar": "https://kbjckatihar.in/",
+  "R.D.S. College, Salmari": "https://www.rdscollegesalmari.org/",
+  "Araria College, Araria": "https://arariacollege.ac.in/",
+  "Forbesganj College, Forbesganj": "https://forbesganjcollege.ac.in/",
+  "Marwari College, Kishanganj": "https://www.marwaricollegekishanganj.in/",
+  "Nehru College, Bahadurganj": "https://nehrucollegebahadurganj.ac.in/"
+};
+
+let isLoggedIn = false;
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>el.classList.remove('show'), 2500);
+}
+
+function formatDateNow(){
+  try{
+    return new Date().toLocaleDateString(currentLang === 'en' ? 'en-IN' : 'hi-IN',{day:'numeric',month:'short',year:'numeric'});
+  }catch(e){
+    return new Date().toISOString().slice(0,10);
+  }
+}
+
+function openLoginModal(){
+  const modal = document.getElementById('loginModal');
+  modal.classList.remove('hidden');
+  document.getElementById('loginError').textContent = '';
+  if(isLoggedIn){
+    document.getElementById('modalLoginBox').classList.add('hidden');
+    document.getElementById('modalDashboard').classList.remove('hidden');
+    renderModalNotices();
+  }else{
+    document.getElementById('modalDashboard').classList.add('hidden');
+    document.getElementById('modalLoginBox').classList.remove('hidden');
+    setTimeout(()=>document.getElementById('loginUsername').focus(), 50);
+  }
+}
+
+function closeLoginModal(){
+  document.getElementById('loginModal').classList.add('hidden');
+}
+
+function togglePasswordVisibility(){
+  const pw = document.getElementById('loginPassword');
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+}
+
+function doLogin(){
+  const u = document.getElementById('loginUsername').value.trim();
+  const p = document.getElementById('loginPassword').value;
+  const t = I18N[currentLang];
+  if(u === 'CYBER CAFE' && p === 'Ranzyx@32ll'){
+    isLoggedIn = true;
+    document.getElementById('loginIconBtn').classList.add('logged-in');
+    document.getElementById('loginBtnIcon').textContent = '✅';
+    document.getElementById('loginBtnLabel').textContent = t.loggedInBtn;
+    document.getElementById('modalLoginBox').classList.add('hidden');
+    document.getElementById('modalDashboard').classList.remove('hidden');
+    document.getElementById('loginError').textContent = '';
+    document.getElementById('loginPassword').value = '';
+    renderModalNotices();
+    showToast(t.msgLoggedIn);
+  }else{
+    document.getElementById('loginError').textContent = t.loginErr;
+  }
+}
+
+function doLogout(){
+  const t = I18N[currentLang];
+  isLoggedIn = false;
+  document.getElementById('loginIconBtn').classList.remove('logged-in');
+  document.getElementById('loginBtnIcon').textContent = '🔐';
+  document.getElementById('loginBtnLabel').textContent = t.loginBtn;
+  document.getElementById('modalDashboard').classList.add('hidden');
+  document.getElementById('modalLoginBox').classList.remove('hidden');
+  showToast(t.msgLoggedOut);
+}
+
+function addModalNotice(){
+  const t = I18N[currentLang];
+  const field = document.getElementById('mNoticeInput');
+  const catField = document.getElementById('mNoticeCategory');
+  const urlField = document.getElementById('mNoticeUrl');
+  const value = field.value.trim();
+  const rawUrl = urlField.value.trim();
+
+  if(!value){ showToast(t.msgEnterNotice); field.focus(); return; }
+  if(rawUrl && !safeUrl(rawUrl)){ showToast(t.msgBadUrl); urlField.focus(); return; }
+
+  const list = getNotices();
+  list.unshift({
+    id: 'n-' + Date.now(),
+    text: value,
+    cat: catField.value || 'general',
+    url: rawUrl,
+    date: formatDateNow()
+  });
+  safeSet(STORAGE_KEY, JSON.stringify(list));
+  field.value = '';
+  urlField.value = '';
+  renderLiveNotices();
+  renderModalNotices();
+  showToast(t.msgAdded);
+}
+
+function deleteModalNotice(id){
+  const list = getNotices().filter(n => n.id !== id);
+  safeSet(STORAGE_KEY, JSON.stringify(list));
+  renderLiveNotices();
+  renderModalNotices();
+  showToast(I18N[currentLang].msgDeleted);
+}
+
+function renderModalNotices(){
+  const box = document.getElementById('modalNoticeList');
+  if(!box) return;
+  const t = I18N[currentLang];
+  const list = getNotices();
+  box.innerHTML = `<h3 style="margin:0 0 8px;font-size:15px">${t.activeNoticesTitle(list.length)}</h3>`;
+  if(!list.length){
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = t.noNotices;
+    box.appendChild(p);
+    return;
+  }
+  list.forEach(n=>{
+    const row = document.createElement('div');
+    row.className = 'admin-notice-item';
+    const info = document.createElement('div');
+    info.style.flex = '1';
+    const meta = document.createElement('div');
+    meta.style.fontSize = '11.5px';
+    meta.style.color = '#5b6b84';
+    meta.textContent = `[${getCatLabel(n.cat)}] ${n.date || ''}`;
+    const txt = document.createElement('div');
+    txt.style.fontSize = '13.5px';
+    txt.style.fontWeight = '600';
+    const obj = (currentLang === 'en' && DEFAULT_NOTICES_EN[n.id]) ? { ...n, ...DEFAULT_NOTICES_EN[n.id] } : n;
+    txt.textContent = obj.text;
+    info.append(meta, txt);
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'secondary';
+    del.style.padding = '6px 10px';
+    del.style.fontSize = '12px';
+    del.textContent = 'Delete';
+    del.addEventListener('click', ()=>deleteModalNotice(n.id));
+    row.append(info, del);
+    box.appendChild(row);
+  });
+}
+
+const NAWADA_PORTAL_DATA = [
+  { name: 'K.L.S. College (Kanhai Lal Sahu College)', town: 'Nawada Town', stream: 'constituent', type: 'Constituent / Govt', uni: 'Magadh University, Bodh Gaya', site: 'http://www.klscollegenawada.org/', portal: '' },
+  { name: 'R.M.W. College (Rajendra Memorial Women\'s College)', town: 'Nawada Town', stream: 'constituent', type: 'Constituent / Govt (Women)', uni: 'Magadh University, Bodh Gaya', site: 'http://www.rmwcollege.in/', portal: '' },
+  { name: 'S.N. Sinha College, Warisaliganj', town: 'Warisaliganj', stream: 'constituent', type: 'Constituent / Govt', uni: 'Magadh University, Bodh Gaya', site: 'https://snscwrs.ac.in/', portal: '' },
+  { name: 'T.S. College (Triveni Satyabhama College), Hisua', town: 'Hisua', stream: 'constituent', type: 'Constituent / Govt', uni: 'Magadh University, Bodh Gaya', site: 'https://tscollegehisua.in/', portal: '' },
+  { name: 'Rajkiya Degree Mahavidyalaya, Govindpur', town: 'Govindpur', stream: 'constituent', type: 'Govt / Constituent Degree College', uni: 'Magadh University, Bodh Gaya', site: 'https://rdmgovindpur.com/', portal: '' },
+  { name: 'Rajkiya Degree Mahavidyalaya, Akbarpur', town: 'Akbarpur', stream: 'constituent', type: 'Govt / Constituent Degree College', uni: 'Magadh University, Bodh Gaya', site: 'https://www.rdmakbarpur.in/', portal: '' },
+  { name: 'Rajkiya Degree Mahavidyalaya, Roh', town: 'Roh', stream: 'constituent', type: 'Govt / Constituent Degree College', uni: 'Magadh University, Bodh Gaya', site: 'https://govtdegreecollegerdmrohnawada97.com/', portal: '' },
+  { name: 'Rajkiya Degree Mahavidyalaya, Kashichak', town: 'Kashichak', stream: 'constituent', type: 'Govt / Constituent Degree College', uni: 'Magadh University, Bodh Gaya', site: '', portal: '' },
+  { name: 'Rajkiya Degree Mahavidyalaya, Meskaur', town: 'Meskaur', stream: 'constituent', type: 'Govt / Constituent Degree College', uni: 'Magadh University, Bodh Gaya', site: '', portal: '' },
+  { name: 'Rajkiya Degree Mahavidyalaya, Sirdala (Kendua)', town: 'Sirdala', stream: 'constituent', type: 'Govt / Constituent Degree College', uni: 'Magadh University, Bodh Gaya', site: 'https://www.rdmsirdala.com/', portal: '' },
+  { name: 'Mahila College, Warisaliganj', town: 'Warisaliganj', stream: 'affiliated', type: 'Govt / Affiliated (Women)', uni: 'Magadh University, Bodh Gaya', site: 'https://mahilacollegewrs.ac.in/', portal: '' },
+  { name: 'R.P. College, Matuk Bigha, Hisua', town: 'Hisua', stream: 'affiliated', type: 'Affiliated College (B.A/B.Sc/B.Com/BCA/BBA)', uni: 'Magadh University, Bodh Gaya', site: 'https://www.rpcolleges.in/', portal: '' },
+  { name: 'S.K.M. College', town: 'Nawada Town', stream: 'affiliated', type: 'Affiliated College', uni: 'Magadh University, Bodh Gaya', site: 'https://www.skmcollegenawada.in/', portal: '' },
+  { name: 'S.R.S. College (Sita Ram Sahu College)', town: 'Nawada Town', stream: 'affiliated', type: 'Affiliated College', uni: 'Magadh University, Bodh Gaya', site: 'https://www.sitaramsahucollege.com/', portal: '' },
+  { name: 'S.A. College', town: 'Nawada Town', stream: 'affiliated', type: 'Affiliated College', uni: 'Magadh University, Bodh Gaya', site: 'https://sacollegenawada.in/', portal: '' },
+  { name: 'Guro Binda College', town: 'Nawada Town', stream: 'affiliated', type: 'Affiliated College', uni: 'Magadh University, Bodh Gaya', site: 'https://www.gurobindacollege.in/', portal: '' },
+  { name: 'Suresh Radhika College, Maya Bigha', town: 'Kadirganj', stream: 'affiliated', type: 'Affiliated College', uni: 'Magadh University, Bodh Gaya', site: 'https://sureshradhikacollege.com/', portal: '' },
+  { name: 'Krishak College, Dewdha', town: 'Pakribarawan', stream: 'affiliated', type: 'Affiliated / Aided', uni: 'Magadh University, Bodh Gaya', site: '', portal: '' },
+  { name: 'Ravi Kant Poonam College', town: 'Nawada Town', stream: 'affiliated', type: 'Affiliated / Aided', uni: 'Magadh University, Bodh Gaya', site: 'https://ravikantpunamcollege.org/', portal: '' },
+  { name: 'Saptrishi Degree College, Rajauli', town: 'Rajauli', stream: 'affiliated', type: 'Affiliated Degree College', uni: 'Magadh University, Bodh Gaya', site: 'https://sdcrajauli.ac.in/', portal: '' },
+  { name: 'Brahmdeo Singh Sumitra Mahavidyalaya, Bali', town: 'Warisaliganj', stream: 'affiliated', type: 'Affiliated Degree College', uni: 'Magadh University, Bodh Gaya', site: '', portal: '' },
+  { name: 'Devki Nandan Prasad Degree College', town: 'Rajauli', stream: 'affiliated', type: 'Affiliated Degree College', uni: 'Magadh University, Bodh Gaya', site: 'https://dnpdegreecollege.com/', portal: '' },
+  { name: 'Nardiganj College, Nardiganj', town: 'Nardiganj', stream: 'affiliated', type: 'Affiliated Degree College', uni: 'Magadh University, Bodh Gaya', site: 'https://nardiganjcollege.ac.in/', portal: '' },
+  { name: 'Srikant Vibha College, Begrajpur', town: 'Warisaliganj', stream: 'affiliated', type: 'Affiliated Degree College', uni: 'Magadh University, Bodh Gaya', site: '', portal: '' },
+  { name: 'Warsi College, Pandey Gangout', town: 'Nawada Town', stream: 'affiliated', type: 'Affiliated Degree College', uni: 'Magadh University, Bodh Gaya', site: 'https://www.warsicollege.org.in/', portal: '' },
+  { name: 'Modern Institute of Higher Education', town: 'Nawada Town', stream: 'affiliated', type: 'Affiliated Degree College', uni: 'Magadh University, Bodh Gaya', site: 'http://www.mihenawada.org/', portal: '' }
+];
+
+let nwStream = 'all';
+
+function openNawadaFromNav(e){
+  if(e) e.preventDefault();
+  if(activeServiceKey !== 'nawada'){
+    openService('nawada', true);
+  }else{
+    document.getElementById('nawadaPortal').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
+function initNawadaPortal(){
+  const sel = document.getElementById('nwTownSelect');
+  if(!sel) return;
+  const towns = Array.from(new Set(NAWADA_PORTAL_DATA.map(c => c.town))).sort();
+  towns.forEach(town=>{
+    const cnt = NAWADA_PORTAL_DATA.filter(c => c.town === town).length;
+    const opt = document.createElement('option');
+    opt.value = town;
+    opt.textContent = `${town} (${cnt})`;
+    sel.appendChild(opt);
+  });
+
+  document.querySelectorAll('#nwStreamChips .filter-chip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      nwStream = btn.dataset.stream;
+      document.querySelectorAll('#nwStreamChips .filter-chip').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderNawadaPortal();
+    });
+  });
+
+  renderNawadaPortal();
+}
+
+function renderNawadaPortal(){
+  const grid = document.getElementById('nwGrid');
+  const countEl = document.getElementById('nwCount');
+  const sel = document.getElementById('nwTownSelect');
+  const searchEl = document.getElementById('nwSearchBox');
+  if(!grid || !countEl || !sel || !searchEl) return;
+
+  const t = I18N[currentLang];
+  const town = sel.value;
+  const q = searchEl.value.trim().toLowerCase();
+
+  const matches = NAWADA_PORTAL_DATA.filter(c=>{
+    if(nwStream !== 'all' && c.stream !== nwStream) return false;
+    if(town !== 'all' && c.town !== town) return false;
+    if(!q) return true;
+    return c.name.toLowerCase().includes(q)
+      || c.town.toLowerCase().includes(q)
+      || c.uni.toLowerCase().includes(q)
+      || c.type.toLowerCase().includes(q);
+  });
+
+  countEl.textContent = t.nwCountText(matches.length);
+  grid.innerHTML = '';
+
+  if(!matches.length){
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = t.noColleges;
+    grid.appendChild(p);
+    return;
+  }
+
+  matches.forEach(c=>{
+    const card = document.createElement('article');
+    card.className = 'college-card';
+
+    const top = document.createElement('div');
+    const h4 = document.createElement('h4');
+    h4.textContent = c.name;
+
+    const meta = document.createElement('div');
+    meta.className = 'college-meta';
+    const bTown = document.createElement('span');
+    bTown.className = 'city-badge';
+    bTown.textContent = c.town;
+    const uLbl = document.createElement('span');
+    uLbl.className = 'uni-label';
+    uLbl.textContent = `${c.type} • ${c.uni}`;
+    meta.append(bTown, uLbl);
+    top.append(h4, meta);
+
+    const btns = document.createElement('div');
+    btns.className = 'college-btns';
+    if(c.site){
+      const sa = document.createElement('a');
+      sa.className = 'college-site-btn';
+      sa.href = c.site;
+      sa.target = '_blank';
+      sa.rel = 'noopener';
+      sa.textContent = t.collegeSiteBtn || 'College Site ↗';
+      btns.appendChild(sa);
+    }
+    if(btns.children.length > 0){
+      card.append(top, btns);
+    }else{
+      card.append(top);
+    }
+    grid.appendChild(card);
+  });
+}
+
+/* Init bindings */
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.service[data-service]').forEach(btn=>{
+    btn.addEventListener('click', ()=>openService(btn.dataset.service, true));
+  });
+
+  document.querySelectorAll('#noticeFilters .filter-chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      currentFilter = chip.dataset.cat;
+      document.querySelectorAll('#noticeFilters .filter-chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      renderLiveNotices();
+    });
+  });
+
+  // Sync notices live across tabs of the same browser
+  window.addEventListener('storage', (e)=>{
+    if(e.key === STORAGE_KEY){
+      renderLiveNotices();
+    }
+  });
+
+  document.getElementById('loginPassword').addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter') doLogin();
+  });
+  document.getElementById('loginModal').addEventListener('click', (e)=>{
+    if(e.target.id === 'loginModal') closeLoginModal();
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') closeLoginModal();
+  });
+
+  currentLang = 'en';
+  safeSet(LANG_KEY, 'en');
+  initNawadaPortal();
+  applyLanguage();
+});
+</script>
+</body>
+</html>
